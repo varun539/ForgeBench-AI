@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__08-48-34",
+    "jobs_dir": "C:\\Users\\VARUN\\Innodata-Hackathon\\evidence\\phase4b\\20261202-031008\\pallets__click-0002-command-aliases\\harbor\\mutation\\mutant",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-e9va6xoe\\pallets__click-0002-command-aliases"
+        }
+    ]
+}

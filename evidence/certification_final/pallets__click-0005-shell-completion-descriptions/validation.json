@@ -1,0 +1,33 @@
+{
+  "instance_id": "pallets__click-0005-shell-completion-descriptions",
+  "lint_ok": true,
+  "manifest_ok": true,
+  "oracle_reward": 1.0,
+  "nop_reward": 0.0,
+  "mutation_ok": true,
+  "infra_error": null,
+  "errors": [],
+  "evidence": {
+    "selfcheck": {
+      "oracle": 1.0,
+      "nop": 0.0
+    }
+  },
+  "mutation": {
+    "detected": true,
+    "operator": "remove_raise",
+    "symbol": "Choice.__init__",
+    "path": "src/click/types.py",
+    "line": 387,
+    "behavior_broken": "the error raised in Choice.__init__ is no longer raised, so the rejection path the feature specifies cannot happen",
+    "mutated_patch_sha256": "2d5fdebf7ab94712ab1cb8b58cb301820ad7658527b0e42649c0d47caa8d33a0",
+    "mutant_reward": 0.0,
+    "mutant_f2p_passed": 0,
+    "mutant_f2p_total": 12,
+    "mutant_p2p_passed": 20,
+    "mutant_p2p_total": 20,
+    "gold_restored": true
+  },
+  "ok": true,
+  "wall_seconds": 133.3
+}

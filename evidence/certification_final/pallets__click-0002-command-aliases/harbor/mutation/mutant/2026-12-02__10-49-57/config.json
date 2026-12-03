@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "submission\\evidence\\certification_final\\pallets__click-0002-command-aliases\\harbor\\mutation\\mutant",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-d2fm36u4\\pallets__click-0002-command-aliases"
+        }
+    ]
+}

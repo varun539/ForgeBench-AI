@@ -1,0 +1,26 @@
+[project]
+name = "innodatahack-task-factory"
+version = "0.1.0"
+description = "Track 1 AI Task Factory: pipeline generating Harbor task packages on pallets/click"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "harbor==0.25.*",
+    "httpx",
+    "pydantic",
+    "tomli-w",
+    "python-dotenv",
+    "claude-agent-sdk>=0.2.182",
+]
+
+[dependency-groups]
+# Development / offline test dependencies. The unit suite under pipeline_tests/
+# runs on the standard-library `unittest` runner and the runtime dependencies
+# above (httpx, pydantic, claude-agent-sdk). `pytest` is required by the Harbor
+# certification base-health gate and is provided here for a one-step dev setup.
+dev = [
+    "pytest>=8.4.1",
+]
+
+[tool.uv]
+package = false

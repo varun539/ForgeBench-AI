@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-01__08-45-21",
+    "jobs_dir": "evidence\\phase4b\\certification\\pallets__click-0003-option-constraints\\harbor\\selfcheck\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks\\phase4b\\pallets__click-0003-option-constraints"
+        }
+    ]
+}

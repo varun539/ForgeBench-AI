@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-pc62wmja\\pallets__click-0001-prog-placeholder"
+    },
+    "trial_name": "pallets__click-0001-prog-placeho__CYnauhW",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0001-prog-placeholder\\harbor\\mutation\\mutant\\2026-12-02__10-47-45",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8c0d583b-7a77-4527-adfb-4f762805b8c2"
+}

@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "generated_tasks\\accepted\\pallets__click-0001-prog-placeholder"
+    },
+    "trial_name": "pallets__click-0001-prog-placeho__VWbAPrt",
+    "trials_dir": "evidence\\phase4b\\20261202-031008-retry\\pallets__click-0001-prog-placeholder\\harbor\\selfcheck\\nop\\2026-12-02__09-11-51",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "be55d3e8-42f4-4c1c-ac2d-b7c273894b8a"
+}

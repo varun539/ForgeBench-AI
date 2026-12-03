@@ -1,0 +1,14 @@
+{
+  "slug": "shell-completion-descriptions",
+  "category": "shell-completion",
+  "title": "Choice shell completion descriptions",
+  "source_files_to_modify": [
+    "src/click/types.py"
+  ],
+  "source_files_to_add": [],
+  "regression_test_files": [
+    "tests/test_shell_completion.py"
+  ],
+  "new_test_file": "test_shell_completion_descriptions.py",
+  "extension_point": "click.Choice completion_descriptions mapping; Choice.shell_complete populates CompletionItem.help"
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission\\generated_tasks\\pallets__click-0002-command-aliases"
+    },
+    "trial_name": "pallets__click-0002-command-alia__8h67eee",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0002-command-aliases\\harbor\\selfcheck\\oracle\\2026-12-02__10-48-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "3e5d2356-2c25-468c-9a73-c5425a63e8b5"
+}

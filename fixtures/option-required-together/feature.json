@@ -1,0 +1,15 @@
+{
+  "slug": "option-required-together",
+  "category": "parameter-validation",
+  "title": "Required-together option constraints",
+  "source_files_to_modify": [
+    "src/click/core.py"
+  ],
+  "source_files_to_add": [],
+  "regression_test_files": [
+    "tests/test_options.py",
+    "tests/test_basic.py"
+  ],
+  "new_test_file": "test_required_together.py",
+  "extension_point": "click.Option required_together parameter; validation during command invocation"
+}

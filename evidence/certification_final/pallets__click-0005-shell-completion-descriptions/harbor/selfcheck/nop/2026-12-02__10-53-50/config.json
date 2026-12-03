@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-02__10-53-50",
+    "jobs_dir": "submission\\evidence\\certification_final\\pallets__click-0005-shell-completion-descriptions\\harbor\\selfcheck\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "submission\\generated_tasks\\pallets__click-0005-shell-completion-descriptions"
+        }
+    ]
+}

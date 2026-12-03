@@ -1,0 +1,37 @@
+{
+  "frozen_at": "2026-12-03T08:42:51.722812+00:00",
+  "submission_dir": "submission",
+  "algorithm": "sha256 over sorted (relpath, file_sha256) pairs",
+  "packages": [
+    {
+      "instance_id": "pallets__click-0001-prog-placeholder",
+      "aggregate_sha256": "518835bec35e2230a9baf9ee96572479d0bda988a024b3e56af1510c366c4c4f",
+      "network_mode": "public",
+      "file_count": 12
+    },
+    {
+      "instance_id": "pallets__click-0002-command-aliases",
+      "aggregate_sha256": "d02ede82e55d7d293a7f4041d3ab1b083c0bc85e5ea4910221e75bbc1788d8d5",
+      "network_mode": "public",
+      "file_count": 12
+    },
+    {
+      "instance_id": "pallets__click-0001-option-constraints",
+      "aggregate_sha256": "69e8ee678e16d39c242f98ebd0797a8e204531c1270bce0c9e44e725ca24ef8b",
+      "network_mode": "public",
+      "file_count": 12
+    },
+    {
+      "instance_id": "pallets__click-0004-echo-styles",
+      "aggregate_sha256": "86e91350f03665f0658ff962be176f21ce89c78040b3fc4f3ba23e95abe04d1f",
+      "network_mode": "public",
+      "file_count": 12
+    },
+    {
+      "instance_id": "pallets__click-0005-shell-completion-descriptions",
+      "aggregate_sha256": "b2c1a960eb78b07ff136e17c3b2892b49f2149fe7d2bce490fdc9a851e461a2b",
+      "network_mode": "public",
+      "file_count": 12
+    }
+  ]
+}

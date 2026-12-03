@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__08-50-34",
+    "jobs_dir": "C:\\Users\\VARUN\\Innodata-Hackathon\\evidence\\phase4b\\20261202-031008\\pallets__click-0004-echo-styles\\harbor\\selfcheck\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks\\accepted\\pallets__click-0004-echo-styles"
+        }
+    ]
+}

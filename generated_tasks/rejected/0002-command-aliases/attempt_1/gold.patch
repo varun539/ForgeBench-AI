@@ -1,0 +1,147 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1032,6 +1032,7 @@
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    aliases: tuple[str, ...]
+ 
+     def __init__(
+         self,
+@@ -1047,6 +1048,7 @@
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        aliases: cabc.Sequence[str] | None = None,
+     ) -> None:
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+@@ -1076,6 +1078,35 @@
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        if aliases is None:
++            aliases = ()
++        elif isinstance(aliases, (str, bytes)) or not isinstance(
++            aliases, (list, tuple)
++        ):
++            raise TypeError(
++                "aliases must be a sequence of strings, not "
++                f"{type(aliases).__name__!r}."
++            )
++        alias_values: list[str] = []
++        seen_aliases: set[str] = set()
++        for alias in aliases:
++            if not isinstance(alias, str):
++                raise TypeError(
++                    "aliases must contain only strings, not "
++                    f"{type(alias).__name__!r}."
++                )
++            if not alias or any(char.isspace() for char in alias) or alias.startswith(
++                "-"
++            ):
++                raise ValueError(f"Invalid alias {alias!r}.")
++            if alias in seen_aliases:
++                raise ValueError(f"Duplicate alias {alias!r}.")
++            seen_aliases.add(alias)
++            alias_values.append(alias)
++        #: The aliases under which this command may be invoked when it is
++        #: registered on a :class:`Group`. Stored as an immutable tuple in
++        #: declaration order.
++        self.aliases = tuple(alias_values)
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1086,6 +1117,7 @@
+             "short_help": self.short_help,
+             "hidden": self.hidden,
+             "deprecated": self.deprecated,
++            "aliases": self.aliases,
+         }
+ 
+     def __repr__(self) -> str:
+@@ -1750,6 +1782,8 @@
+         #: The registered subcommands by their exported names.
+         self.commands = commands
+ 
++        _validate_group_aliases(commands)
++
+         if no_args_is_help is None:
+             no_args_is_help = not invoke_without_command
+ 
+@@ -1809,6 +1843,7 @@
+             raise TypeError("Command has no name.")
+         _check_nested_chain(self, name, cmd, register=True)
+         self.commands[name] = cmd
++        _validate_group_aliases(self.commands)
+ 
+     @t.overload
+     def command(self, __func: t.Callable[..., t.Any]) -> Command: ...
+@@ -1959,8 +1994,19 @@
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+-        """
+-        return self.commands.get(cmd_name)
++
++        Canonical names take precedence; declared aliases are resolved
++        lazily from the registered commands afterwards.
++        """
++        command = self.commands.get(cmd_name)
++        if command is not None:
++            return command
++
++        for registered_name, registered_command in self.commands.items():
++            if cmd_name in getattr(registered_command, "aliases", ()):
++                return registered_command
++
++        return None
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""
+@@ -2194,6 +2240,44 @@
+             rv.update(source.list_commands(ctx))
+ 
+         return sorted(rv)
++
++
++def _validate_group_aliases(commands: cabc.Mapping[str, Command]) -> None:
++    """Validate alias conflicts in a prospective group command mapping.
++
++    Raises :class:`ValueError` when an alias collides with a canonical name
++    or another alias in either direction.  The mapping is not mutated.
++    """
++    alias_owner: dict[str, str] = {}
++
++    for name, command in commands.items():
++        for alias in getattr(command, "aliases", ()):
++            if alias == name:
++                raise ValueError(
++                    f"The alias {alias!r} conflicts with its own "
++                    f"registration name {name!r}."
++                )
++            if alias in commands and alias != name:
++                raise ValueError(
++                    f"The alias {alias!r} conflicts with the command "
++                    f"{alias!r}."
++                )
++            if alias in alias_owner and alias_owner[alias] != name:
++                raise ValueError(
++                    f"The alias {alias!r} is already used by another command."
++                )
++            alias_owner[alias] = name
++
++    # Reverse direction: a canonical name may not equal another command's alias.
++    for name in commands:
++        for other_name, other_command in commands.items():
++            if other_name == name:
++                continue
++            if name in getattr(other_command, "aliases", ()):
++                raise ValueError(
++                    f"The command name {name!r} conflicts with an alias of "
++                    f"{other_name!r}."
++                )
+ 
+ 
+ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:

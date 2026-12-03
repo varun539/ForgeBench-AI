@@ -1,0 +1,11 @@
+Checking patch src/click/core.py...
+error: while searching for:
+        return self._parameter_source.get(name)?
+?
+?
+class Command:?
+    """Commands are the basic building block of command line interfaces in?
+    Click.  A basic command handles command line parsing and might dispatch?
+
+error: patch failed: src/click/core.py:957
+error: src/click/core.py: patch does not apply

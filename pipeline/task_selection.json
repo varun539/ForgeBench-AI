@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "description": "Final task-selection input for the five ForgeBench tasks. `included` is the shipped set, `excluded` records features that were audited out (their fixtures and history are kept), and `replacement` is a single slot that can be filled after the independent audit without regenerating the whole factory. Instance indices follow the order of `included`, then `replacement`.",
+  "included": [
+    "prog-placeholder",
+    "command-aliases",
+    "option-constraints",
+    "echo-styles"
+  ],
+  "excluded": [
+    {
+      "slug": "option-required-together",
+      "reason": "Provisionally excluded: the independent audit found substantive overlap with the option-constraints feature (both add declarative cross-option validation on click.Option resolved at invocation time). Shipping both would fail the variation requirement. Fixture and history are preserved.",
+      "replacement_slot": true
+    }
+  ],
+  "replacement": "shell-completion-descriptions",
+  "reserved_slots": 1,
+  "target_task_count": 5,
+  "notes": [
+    "Set `replacement` to the slug of a reviewed fixture to insert it after the audit.",
+    "`included` + `replacement` must reach `target_task_count` before final packaging.",
+    "Never add option-required-together back next to option-constraints."
+  ]
+}

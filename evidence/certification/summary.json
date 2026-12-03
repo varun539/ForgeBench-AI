@@ -1,0 +1,130 @@
+{
+  "started": "2026-12-01T03:10:37Z",
+  "docker": {
+    "docker_available": true,
+    "docker_server_version": "29.9.3",
+    "docker_error": null,
+    "harbor_available": true,
+    "harbor_version": "0.25.0"
+  },
+  "base_health": {
+    "healthy": true,
+    "passed": 2357,
+    "failed": 0,
+    "errors": 0,
+    "returncode": 0,
+    "summary": "2357 passed, 101 skipped, 31000 deselected, 1 xfailed in 12.88s"
+  },
+  "packages": [
+    {
+      "instance_id": "pallets__click-0001-prog-placeholder",
+      "ok": true,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": true,
+      "mutation": {
+        "detected": true,
+        "operator": "invert_condition",
+        "symbol": "Command.format_help_text",
+        "path": "src/click/core.py",
+        "line": 1280,
+        "behavior_broken": "the branch condition in Command.format_help_text is inverted, so the feature takes the opposite decision for that input",
+        "mutated_patch_sha256": "cb80d1aeee22f6dff166b0e8b39496c36db005dbadf1f1b7228191d000a6c947",
+        "mutant_reward": 0.0,
+        "mutant_f2p_passed": 0,
+        "mutant_f2p_total": 24,
+        "mutant_p2p_passed": 20,
+        "mutant_p2p_total": 20,
+        "gold_restored": true
+      },
+      "infra_error": null,
+      "errors": [],
+      "wall_seconds": 123.0
+    },
+    {
+      "instance_id": "pallets__click-0002-command-aliases",
+      "ok": true,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": true,
+      "mutation": {
+        "detected": true,
+        "operator": "remove_raise",
+        "symbol": "Command.__init__",
+        "path": "src/click/core.py",
+        "line": 1087,
+        "behavior_broken": "the error raised in Command.__init__ is no longer raised, so the rejection path the feature specifies cannot happen",
+        "mutated_patch_sha256": "a67cecfd3b6268c6618e869056bd1195ac9ad87baba30d80415301db2b9ae765",
+        "mutant_reward": 0.0,
+        "mutant_f2p_passed": 0,
+        "mutant_f2p_total": 54,
+        "mutant_p2p_passed": 20,
+        "mutant_p2p_total": 20,
+        "gold_restored": true
+      },
+      "infra_error": null,
+      "errors": [],
+      "wall_seconds": 113.2
+    },
+    {
+      "instance_id": "pallets__click-0003-option-constraints",
+      "ok": true,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": true,
+      "mutation": {
+        "detected": true,
+        "operator": "remove_raise",
+        "symbol": "_validate_parameter_constraint_declarations",
+        "path": "src/click/core.py",
+        "line": 985,
+        "behavior_broken": "the error raised in _validate_parameter_constraint_declarations is no longer raised, so the rejection path the feature specifies cannot happen",
+        "mutated_patch_sha256": "3a8e6480f4abffa3f25b5d65a0ee615da250adbbc6804c0e153e59e02326e878",
+        "mutant_reward": 0.0,
+        "mutant_f2p_passed": 0,
+        "mutant_f2p_total": 48,
+        "mutant_p2p_passed": 20,
+        "mutant_p2p_total": 20,
+        "gold_restored": true
+      },
+      "infra_error": null,
+      "errors": [],
+      "wall_seconds": 133.8
+    },
+    {
+      "instance_id": "pallets__click-0004-echo-styles",
+      "ok": true,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": true,
+      "mutation": {
+        "detected": true,
+        "operator": "remove_raise",
+        "symbol": "style",
+        "path": "src/click/termui.py",
+        "line": 750,
+        "behavior_broken": "the error raised in style is no longer raised, so the rejection path the feature specifies cannot happen",
+        "mutated_patch_sha256": "7744e75e733848bd566985658e098e0761a5d6326e186845d51e0989b3e23977",
+        "mutant_reward": 0.0,
+        "mutant_f2p_passed": 0,
+        "mutant_f2p_total": 9,
+        "mutant_p2p_passed": 20,
+        "mutant_p2p_total": 20,
+        "gold_restored": true
+      },
+      "infra_error": null,
+      "errors": [],
+      "wall_seconds": 163.2
+    }
+  ],
+  "finished": "2026-12-01T03:19:30Z",
+  "all_ok": true
+}

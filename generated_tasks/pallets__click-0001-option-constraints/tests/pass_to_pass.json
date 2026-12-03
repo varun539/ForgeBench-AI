@@ -1,0 +1,22 @@
+[
+  "tests/test_basic.py::test_param_named_help[no-collision]",
+  "tests/test_basic.py::test_param_named_help[argument]",
+  "tests/test_basic.py::test_param_named_help[option]",
+  "tests/test_options.py::test_required_option[Sentinel.UNSET-True-None]",
+  "tests/test_options.py::test_required_option[None-False-None]",
+  "tests/test_options.py::test_required_option[-False-]",
+  "tests/test_basic.py::test_cast_multi_default[2-False-None-None]",
+  "tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]",
+  "tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]",
+  "tests/test_options.py::test_count_default_type_help",
+  "tests/test_options.py::test_deprecated_empty_help_no_leading_space[-True-(DEPRECATED)]",
+  "tests/test_options.py::test_deprecated_empty_help_no_leading_space[None-True-(DEPRECATED)]",
+  "tests/test_options.py::test_do_not_show_default_empty_multiple",
+  "tests/test_options.py::test_do_not_show_no_default",
+  "tests/test_options.py::test_dynamic_default_help_special_method",
+  "tests/test_options.py::test_file_type_help_default",
+  "tests/test_options.py::test_hide_false_default_boolean_flag_value[False]",
+  "tests/test_options.py::test_hide_false_default_boolean_flag_value[None]",
+  "tests/test_options.py::test_intrange_default_help_text[type0-1<=x<=32]",
+  "tests/test_options.py::test_intrange_default_help_text[type1-1<x<32]"
+]

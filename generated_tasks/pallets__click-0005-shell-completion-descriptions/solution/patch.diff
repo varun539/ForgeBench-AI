@@ -1,0 +1,35 @@
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -373,10 +373,21 @@
+     case_sensitive: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        completion_descriptions: dict[str, str] | None = None,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.completion_descriptions = completion_descriptions or {}
++        if self.completion_descriptions:
++            for key in self.completion_descriptions:
++                if key not in self.choices:
++                    raise ValueError(f"Completion description key '{key}' not in choices")
++            for val in self.completion_descriptions.values():
++                if not isinstance(val, str):
++                    raise TypeError("Completion description values must be strings")
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -512,6 +523,8 @@
+             incomplete = incomplete.lower()
+             matched = (c for c in str_choices if c.lower().startswith(incomplete))
+ 
++        if self.completion_descriptions:
++            return [CompletionItem(c, help=self.completion_descriptions.get(c)) for c in matched]
+         return [CompletionItem(c) for c in matched]
+ 
+ 

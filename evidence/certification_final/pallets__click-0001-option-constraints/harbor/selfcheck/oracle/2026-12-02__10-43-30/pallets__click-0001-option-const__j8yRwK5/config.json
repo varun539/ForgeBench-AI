@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission\\generated_tasks\\pallets__click-0001-option-constraints"
+    },
+    "trial_name": "pallets__click-0001-option-const__j8yRwK5",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0001-option-constraints\\harbor\\selfcheck\\oracle\\2026-12-02__10-43-30",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "cc9d076c-d4f0-4893-aae7-fa1fb1c5a7b0"
+}

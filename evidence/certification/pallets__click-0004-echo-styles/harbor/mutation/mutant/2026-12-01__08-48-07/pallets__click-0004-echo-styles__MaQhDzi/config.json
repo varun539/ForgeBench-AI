@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-wffxfbaz\\pallets__click-0004-echo-styles"
+    },
+    "trial_name": "pallets__click-0004-echo-styles__MaQhDzi",
+    "trials_dir": "evidence\\phase4b\\certification\\pallets__click-0004-echo-styles\\harbor\\mutation\\mutant\\2026-12-01__08-48-07",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c3c24158-fe53-4326-9737-ce524436b06a"
+}

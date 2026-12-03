@@ -1,0 +1,85 @@
+{
+  "pipeline": "forgebench/phase4b-factory",
+  "generation_provider": "FixtureDraftProvider (offline)",
+  "notes": "Final five packages were produced by the offline FixtureDraftProvider using reused, previously certified fixture material. Zero model calls were made during this generation run; all token counters are therefore 0 (not fabricated). Wall time and attempt counts are the actual recorded values. Benchmark (agent+model) token usage is tracked separately and is currently PENDING: no benchmark rollouts have been executed, so no benchmark token/cost figures are claimed here.",
+  "benchmark": {
+    "status": "pending",
+    "model": "anthropic/claude-haiku-5-5",
+    "agent": "terminus-2",
+    "k": 3,
+    "rollouts_completed": 0,
+    "note": "ANTHROPIC_API_KEY was not available in the generation environment; the 15-rollout benchmark has not been run. No benchmark evidence is claimed."
+  },
+  "tasks": [
+    {
+      "instance_id": "pallets__click-0001-prog-placeholder",
+      "model": "fixture/FixtureDraftProvider (offline)",
+      "wall_seconds": 734.22,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0,
+      "provider_usage": {},
+      "usage_notes": "Offline fixture reuse; no provider call; 0 tokens.",
+      "rejected_attempts": []
+    },
+    {
+      "instance_id": "pallets__click-0002-command-aliases",
+      "model": "fixture/FixtureDraftProvider (offline)",
+      "wall_seconds": 554.83,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0,
+      "provider_usage": {},
+      "usage_notes": "Offline fixture reuse; no provider call; 0 tokens.",
+      "rejected_attempts": []
+    },
+    {
+      "instance_id": "pallets__click-0004-echo-styles",
+      "model": "fixture/FixtureDraftProvider (offline)",
+      "wall_seconds": 346.03,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0,
+      "provider_usage": {},
+      "usage_notes": "Offline fixture reuse; no provider call; 0 tokens.",
+      "rejected_attempts": []
+    },
+    {
+      "instance_id": "pallets__click-0001-option-constraints",
+      "model": "fixture/FixtureDraftProvider (offline)",
+      "wall_seconds": 292.87,
+      "model_calls": 0,
+      "attempts": 1,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0,
+      "provider_usage": {},
+      "usage_notes": "Offline fixture reuse; no provider call; 0 tokens.",
+      "rejected_attempts": []
+    },
+    {
+      "instance_id": "pallets__click-0005-shell-completion-descriptions",
+      "model": "fixture/FixtureDraftProvider (offline)",
+      "wall_seconds": 532.98,
+      "model_calls": 0,
+      "attempts": 2,
+      "n_input_tokens": 0,
+      "n_output_tokens": 0,
+      "n_cache_tokens": 0,
+      "provider_usage": {},
+      "usage_notes": "Offline fixture reuse; no provider call; 0 tokens. Attempt 1 was an infrastructure failure (Docker daemon was not running) and was retried; see rejected_attempts.",
+      "rejected_attempts": [
+        {
+          "attempt": 1,
+          "error": "validation failed:  [infra: nop: no grading produced (rc=1); Docker daemon is not running. Please start Docker and try again.]"
+        }
+      ]
+    }
+  ]
+}

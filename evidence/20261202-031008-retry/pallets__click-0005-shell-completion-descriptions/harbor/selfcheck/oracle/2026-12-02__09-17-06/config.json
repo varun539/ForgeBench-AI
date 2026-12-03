@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__09-17-06",
+    "jobs_dir": "evidence\\phase4b\\20261202-031008-retry\\pallets__click-0005-shell-completion-descriptions\\harbor\\selfcheck\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks\\accepted\\pallets__click-0005-shell-completion-descriptions"
+        }
+    ]
+}

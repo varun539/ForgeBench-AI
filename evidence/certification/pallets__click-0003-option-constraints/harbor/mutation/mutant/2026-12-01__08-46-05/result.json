@@ -1,0 +1,69 @@
+{
+    "id": "b6c6cfb9-447a-4974-ab8c-601fc431a36c",
+    "started_at": "2026-12-01T08:46:06.619991",
+    "updated_at": "2026-12-01T08:46:30.721261",
+    "finished_at": "2026-12-01T08:46:30.721261",
+    "n_total_trials": 1,
+    "stats": {
+        "n_completed_trials": 1,
+        "n_errored_trials": 0,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "oracle__adhoc": {
+                "n_trials": 1,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "f2p_passed": 0.0,
+                        "f2p_total": 48.0,
+                        "p2p_passed": 20.0,
+                        "p2p_total": 20.0,
+                        "resolved": 0.0,
+                        "reward": 0.0
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "pallets__click-0003-option-const__SnUJv7A"
+                        ]
+                    },
+                    "f2p_passed": {
+                        "0": [
+                            "pallets__click-0003-option-const__SnUJv7A"
+                        ]
+                    },
+                    "f2p_total": {
+                        "48": [
+                            "pallets__click-0003-option-const__SnUJv7A"
+                        ]
+                    },
+                    "p2p_passed": {
+                        "20": [
+                            "pallets__click-0003-option-const__SnUJv7A"
+                        ]
+                    },
+                    "p2p_total": {
+                        "20": [
+                            "pallets__click-0003-option-const__SnUJv7A"
+                        ]
+                    },
+                    "resolved": {
+                        "0.0": [
+                            "pallets__click-0003-option-const__SnUJv7A"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            }
+        },
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null
+    }
+}

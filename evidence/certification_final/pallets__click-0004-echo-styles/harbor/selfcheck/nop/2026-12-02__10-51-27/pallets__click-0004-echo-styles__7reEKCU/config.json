@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission\\generated_tasks\\pallets__click-0004-echo-styles"
+    },
+    "trial_name": "pallets__click-0004-echo-styles__7reEKCU",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0004-echo-styles\\harbor\\selfcheck\\nop\\2026-12-02__10-51-27",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ba790f2e-3ced-48f4-ada9-f048a9e0f233"
+}

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "submission\\evidence\\certification_final\\pallets__click-0001-option-constraints\\harbor\\selfcheck\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission\\generated_tasks\\pallets__click-0001-option-constraints"
+        }
+    ]
+}

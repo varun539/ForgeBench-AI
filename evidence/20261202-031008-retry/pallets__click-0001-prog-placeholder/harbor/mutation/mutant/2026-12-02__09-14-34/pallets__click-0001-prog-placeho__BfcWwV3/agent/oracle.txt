@@ -1,0 +1,16 @@
+Checking patch src/click/core.py...
+error: while searching for:
+?
+    def format_help_text(self, ctx: Context, formatter: HelpFormatter) -> None:?
+        """Writes the help text to the formatter if it exists."""?
+        if self.help is not None:?
+            # truncate the help text to the first form feed?
+            text = inspect.cleandoc(self.help).partition("\f")[0]?
+        else:?
+            text = ""?
+?
+        if self.deprecated:?
+            label = _format_deprecated_label(self.deprecated)?
+
+error: patch failed: src/click/core.py:1277
+error: src/click/core.py: patch does not apply

@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence\\phase4b\\certification\\pallets__click-0001-prog-placeholder\\harbor\\selfcheck\\nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks\\phase4b\\pallets__click-0001-prog-placeholder"
+        }
+    ]
+}

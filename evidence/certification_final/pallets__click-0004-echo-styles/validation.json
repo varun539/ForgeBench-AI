@@ -1,0 +1,33 @@
+{
+  "instance_id": "pallets__click-0004-echo-styles",
+  "lint_ok": true,
+  "manifest_ok": true,
+  "oracle_reward": 1.0,
+  "nop_reward": 0.0,
+  "mutation_ok": true,
+  "infra_error": null,
+  "errors": [],
+  "evidence": {
+    "selfcheck": {
+      "oracle": 1.0,
+      "nop": 0.0
+    }
+  },
+  "mutation": {
+    "detected": true,
+    "operator": "remove_raise",
+    "symbol": "style",
+    "path": "src/click/termui.py",
+    "line": 750,
+    "behavior_broken": "the error raised in style is no longer raised, so the rejection path the feature specifies cannot happen",
+    "mutated_patch_sha256": "7744e75e733848bd566985658e098e0761a5d6326e186845d51e0989b3e23977",
+    "mutant_reward": 0.0,
+    "mutant_f2p_passed": 0,
+    "mutant_f2p_total": 9,
+    "mutant_p2p_passed": 20,
+    "mutant_p2p_total": 20,
+    "gold_restored": true
+  },
+  "ok": true,
+  "wall_seconds": 127.5
+}

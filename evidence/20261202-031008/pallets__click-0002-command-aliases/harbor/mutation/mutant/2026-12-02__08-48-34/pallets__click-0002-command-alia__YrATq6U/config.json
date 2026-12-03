@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-e9va6xoe\\pallets__click-0002-command-aliases"
+    },
+    "trial_name": "pallets__click-0002-command-alia__YrATq6U",
+    "trials_dir": "C:\\Users\\VARUN\\Innodata-Hackathon\\evidence\\phase4b\\20261202-031008\\pallets__click-0002-command-aliases\\harbor\\mutation\\mutant\\2026-12-02__08-48-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "501a2e19-fae9-46f7-9bee-d86037654fe4"
+}

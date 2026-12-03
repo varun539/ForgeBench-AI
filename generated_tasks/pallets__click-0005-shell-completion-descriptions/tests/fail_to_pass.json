@@ -1,0 +1,14 @@
+[
+  "test_shell_completion_descriptions.py::TestChoiceCompletionDescriptions::test_choice_descriptions_case_insensitive",
+  "test_shell_completion_descriptions.py::TestChoiceCompletionDescriptions::test_choice_descriptions_filtered_by_incomplete",
+  "test_shell_completion_descriptions.py::TestChoiceCompletionDescriptions::test_choice_descriptions_help_only_on_matched",
+  "test_shell_completion_descriptions.py::TestChoiceCompletionDescriptions::test_choice_descriptions_partial_subset",
+  "test_shell_completion_descriptions.py::TestChoiceCompletionDescriptions::test_choice_empty_descriptions_no_help",
+  "test_shell_completion_descriptions.py::TestChoiceCompletionDescriptions::test_choice_invalid_description_key_raises",
+  "test_shell_completion_descriptions.py::TestChoiceCompletionDescriptions::test_choice_non_string_description_raises",
+  "test_shell_completion_descriptions.py::TestChoiceCompletionDescriptions::test_choice_with_descriptions_shell_complete",
+  "test_shell_completion_descriptions.py::TestChoiceDescriptionsEndToEnd::test_choice_descriptions_fish_complete_output",
+  "test_shell_completion_descriptions.py::TestChoiceDescriptionsEndToEnd::test_choice_descriptions_powershell_complete_output",
+  "test_shell_completion_descriptions.py::TestChoiceDescriptionsEndToEnd::test_choice_descriptions_via_get_completions",
+  "test_shell_completion_descriptions.py::TestChoiceDescriptionsEndToEnd::test_choice_descriptions_zsh_complete_output"
+]

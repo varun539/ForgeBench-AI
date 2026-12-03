@@ -1,0 +1,74 @@
+{
+  "version": 2,
+  "description": "Reviewed pass-to-pass selection inputs. `module_test_scope` maps a source module to the existing test modules that cover it; candidates are bounded to these files (plus files the feature spec declares and files with a direct reference to a changed callable). `reviewed_includes` / `reviewed_excludes` record explicit human decisions where static analysis is not sufficient, keyed by feature slug or \"*\" for all features. Every entry needs a reason.",
+  "module_test_scope": {
+    "click.core": [
+      "tests/test_basic.py",
+      "tests/test_commands.py",
+      "tests/test_options.py",
+      "tests/test_arguments.py",
+      "tests/test_command_decorators.py",
+      "tests/test_context.py",
+      "tests/test_formatting.py",
+      "tests/test_info_dict.py",
+      "tests/test_parser.py",
+      "tests/test_normalization.py",
+      "tests/test_chain.py",
+      "tests/test_defaults.py",
+      "tests/test_deprecations.py",
+      "tests/test_custom_classes.py"
+    ],
+    "click.decorators": [
+      "tests/test_command_decorators.py",
+      "tests/test_basic.py",
+      "tests/test_commands.py"
+    ],
+    "click.termui": [
+      "tests/test_termui.py",
+      "tests/test_utils/test_style.py",
+      "tests/test_utils/test_echo.py",
+      "tests/test_utils/test_confirm.py",
+      "tests/test_utils/test_prompt.py",
+      "tests/test_basic.py"
+    ],
+    "click.formatting": [
+      "tests/test_formatting.py",
+      "tests/test_utils/test_make_default_short_help.py"
+    ],
+    "click.parser": [
+      "tests/test_parser.py",
+      "tests/test_normalization.py",
+      "tests/test_options.py",
+      "tests/test_arguments.py"
+    ],
+    "click.types": [
+      "tests/test_types",
+      "tests/test_options.py",
+      "tests/test_arguments.py"
+    ],
+    "click.exceptions": [
+      "tests/test_exceptions",
+      "tests/test_basic.py"
+    ],
+    "click.testing": [
+      "tests/test_testing.py",
+      "tests/test_basic.py"
+    ],
+    "click.context": [
+      "tests/test_context.py",
+      "tests/test_basic.py"
+    ],
+    "click.globals": [
+      "tests/test_context.py"
+    ],
+    "click.utils": [
+      "tests/test_utils",
+      "tests/test_basic.py"
+    ],
+    "click.shell_completion": [
+      "tests/test_shell_completion.py"
+    ]
+  },
+  "reviewed_includes": {},
+  "reviewed_excludes": {}
+}

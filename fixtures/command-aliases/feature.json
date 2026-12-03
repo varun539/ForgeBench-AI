@@ -1,0 +1,16 @@
+{
+  "slug": "command-aliases",
+  "category": "command-structure",
+  "title": "Command aliases",
+  "source_files_to_modify": [
+    "src/click/core.py"
+  ],
+  "source_files_to_add": [],
+  "regression_test_files": [
+    "tests/test_basic.py",
+    "tests/test_commands.py",
+    "tests/test_core.py"
+  ],
+  "new_test_file": "test_aliases.py",
+  "extension_point": "click.Command aliases; Group registration validation; alias resolution"
+}

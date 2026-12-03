@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-7syyhteh\\pallets__click-0005-shell-completion-descriptions"
+    },
+    "trial_name": "pallets__click-0005-shell-comple__6QpwSr7",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0005-shell-completion-descriptions\\harbor\\mutation\\mutant\\2026-12-02__10-54-36",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c73e302f-018d-4048-a6b1-78d9908764bf"
+}

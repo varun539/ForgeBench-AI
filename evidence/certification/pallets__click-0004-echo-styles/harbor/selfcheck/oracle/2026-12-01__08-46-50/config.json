@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence\\phase4b\\certification\\pallets__click-0004-echo-styles\\harbor\\selfcheck\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "generated_tasks\\phase4b\\pallets__click-0004-echo-styles"
+        }
+    ]
+}

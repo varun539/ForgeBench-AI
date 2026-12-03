@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission\\generated_tasks\\pallets__click-0005-shell-completion-descriptions"
+    },
+    "trial_name": "pallets__click-0005-shell-comple__djQFtp7",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0005-shell-completion-descriptions\\harbor\\selfcheck\\nop\\2026-12-02__10-53-50",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "efec8177-721c-4257-92a1-f562b22ed3a0"
+}

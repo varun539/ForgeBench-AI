@@ -1,0 +1,679 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.1, pluggy-1.7.0
+rootdir: /app
+configfile: pyproject.toml
+collected 285 items
+
+test_aliases.py FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.. [ 19%]
+..........                                                               [ 23%]
+tests/test_basic.py .................................................... [ 41%]
+.........................................................                [ 61%]
+tests/test_commands.py ................................................. [ 78%]
+.......................................................                  [ 97%]
+tests/test_custom_classes.py ......                                      [100%]
+
+=================================== FAILURES ===================================
+_________________ test_command_aliases_default_to_empty_tuple __________________
+test_aliases.py:41: in test_command_aliases_default_to_empty_tuple
+    assert click.Command("plain").aliases == ()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'aliases'
+______ test_aliases_are_stored_as_an_immutable_tuple_in_declaration_order ______
+test_aliases.py:45: in test_aliases_are_stored_as_an_immutable_tuple_in_declaration_order
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+________________ test_none_and_empty_sequences_mean_no_aliases _________________
+test_aliases.py:56: in test_none_and_empty_sequences_mean_no_aliases
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+________________ test_direct_command_construction_with_aliases _________________
+test_aliases.py:73: in test_direct_command_construction_with_aliases
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+___________________ test_command_decorator_declares_aliases ____________________
+test_aliases.py:87: in test_command_decorator_declares_aliases
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+____________________ test_group_decorators_declare_aliases _____________________
+test_aliases.py:104: in test_group_decorators_declare_aliases
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________ test_multiple_aliases_all_dispatch_the_same_command ______________
+test_aliases.py:133: in test_multiple_aliases_all_dispatch_the_same_command
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+______________ test_canonical_invocation_after_alias_declaration _______________
+test_aliases.py:150: in test_canonical_invocation_after_alias_declaration
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+____________________ test_bare_string_aliases_are_rejected _____________________
+test_aliases.py:172: in test_bare_string_aliases_are_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+____________________ test_non_sequence_aliases_are_rejected ____________________
+test_aliases.py:178: in test_non_sequence_aliases_are_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________ test_non_string_alias_elements_are_rejected __________________
+test_aliases.py:184: in test_non_string_alias_elements_are_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________________ test_empty_alias_is_rejected _________________________
+test_aliases.py:191: in test_empty_alias_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________________ test_whitespace_in_alias_is_rejected _____________________
+test_aliases.py:198: in test_whitespace_in_alias_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+______________________ test_option_like_alias_is_rejected ______________________
+test_aliases.py:205: in test_option_like_alias_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________ test_duplicate_alias_in_one_declaration_is_rejected ______________
+test_aliases.py:212: in test_duplicate_alias_in_one_declaration_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____ test_alias_equal_to_own_registration_key_is_rejected_by_add_command ______
+test_aliases.py:224: in test_alias_equal_to_own_registration_key_is_rejected_by_add_command
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+__ test_alias_equal_to_own_registration_key_is_rejected_by_group_constructor ___
+test_aliases.py:232: in test_alias_equal_to_own_registration_key_is_rejected_by_group_constructor
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+___________ test_alias_equal_to_renamed_registration_key_is_rejected ___________
+test_aliases.py:243: in test_alias_equal_to_renamed_registration_key_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________ test_alias_colliding_with_another_canonical_key_is_rejected __________
+test_aliases.py:252: in test_alias_colliding_with_another_canonical_key_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________ test_alias_colliding_with_another_alias_is_rejected ______________
+test_aliases.py:264: in test_alias_colliding_with_another_alias_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____ test_new_canonical_key_colliding_with_an_existing_alias_is_rejected ______
+test_aliases.py:277: in test_new_canonical_key_colliding_with_an_existing_alias_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________________ test_rejected_registration_is_atomic _____________________
+test_aliases.py:292: in test_rejected_registration_is_atomic
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______ test_canonical_overwrite_stays_silent_and_drops_replaced_aliases _______
+test_aliases.py:313: in test_canonical_overwrite_stays_silent_and_drops_replaced_aliases
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+______ test_reregistering_same_aliased_command_under_same_key_is_allowed _______
+test_aliases.py:331: in test_reregistering_same_aliased_command_under_same_key_is_allowed
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+___________ test_same_aliased_command_under_a_second_key_is_rejected ___________
+test_aliases.py:342: in test_same_aliased_command_under_a_second_key_is_rejected
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____ test_group_commands_dict_resolves_aliases_and_keeps_mapping_identity _____
+test_aliases.py:359: in test_group_commands_dict_resolves_aliases_and_keeps_mapping_identity
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+__________________ test_group_commands_dict_validates_aliases __________________
+test_aliases.py:372: in test_group_commands_dict_validates_aliases
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+___ test_group_commands_sequence_resolves_aliases_and_drops_unnamed_commands ___
+test_aliases.py:384: in test_group_commands_sequence_resolves_aliases_and_drops_unnamed_commands
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+________________ test_group_commands_sequence_validates_aliases ________________
+test_aliases.py:394: in test_group_commands_sequence_validates_aliases
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+________________ test_registered_name_differs_from_command_name ________________
+test_aliases.py:408: in test_registered_name_differs_from_command_name
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________ test_alias_context_matches_canonical_context _________________
+test_aliases.py:428: in test_alias_context_matches_canonical_context
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________ test_alias_help_uses_canonical_command_path __________________
+test_aliases.py:462: in test_alias_help_uses_canonical_command_path
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+________________ test_default_map_is_looked_up_by_canonical_key ________________
+test_aliases.py:484: in test_default_map_is_looked_up_by_canonical_key
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+__________________ test_default_map_keyed_by_alias_is_ignored __________________
+test_aliases.py:502: in test_default_map_keyed_by_alias_is_ignored
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________ test_auto_envvar_prefix_uses_canonical_name __________________
+test_aliases.py:520: in test_auto_envvar_prefix_uses_canonical_name
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+______________ test_alias_invocation_does_not_mutate_command_name ______________
+test_aliases.py:544: in test_alias_invocation_does_not_mutate_command_name
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+______ test_alias_invocation_parses_parameters_like_canonical_invocation _______
+test_aliases.py:557: in test_alias_invocation_parses_parameters_like_canonical_invocation
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______________ test_token_normalization_applies_to_alias_input ________________
+test_aliases.py:583: in test_token_normalization_applies_to_alias_input
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+____________ test_declared_alias_is_not_normalized_at_registration _____________
+test_aliases.py:602: in test_declared_alias_is_not_normalized_at_registration
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________ test_raw_alias_match_takes_precedence_over_normalized_lookup _________
+test_aliases.py:619: in test_raw_alias_match_takes_precedence_over_normalized_lookup
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________ test_nested_leaf_alias_resolves_with_canonical_path ______________
+test_aliases.py:649: in test_nested_leaf_alias_resolves_with_canonical_path
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________ test_chain_group_resolves_aliases_at_every_position ______________
+test_aliases.py:671: in test_chain_group_resolves_aliases_at_every_position
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______________ test_chain_group_preserves_canonical_subcontexts _______________
+test_aliases.py:683: in test_chain_group_preserves_canonical_subcontexts
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________ test_chain_group_rejects_subgroups_even_with_aliases _____________
+test_aliases.py:707: in test_chain_group_rejects_subgroups_even_with_aliases
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+__________ test_hidden_command_is_invocable_by_alias_but_stays_hidden __________
+test_aliases.py:720: in test_hidden_command_is_invocable_by_alias_but_stays_hidden
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________ test_deprecated_command_invoked_by_alias_warns_once ______________
+test_aliases.py:755: in test_deprecated_command_invoked_by_alias_warns_once
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+______ test_command_collection_resolves_source_alias_with_typed_info_name ______
+test_aliases.py:779: in test_command_collection_resolves_source_alias_with_typed_info_name
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+______ test_custom_get_command_is_not_rewritten_without_a_declared_alias _______
+test_aliases.py:808: in test_custom_get_command_is_not_rewritten_without_a_declared_alias
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+__________________ test_aliases_are_not_listed_in_parent_help __________________
+test_aliases.py:841: in test_aliases_are_not_listed_in_parent_help
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_________________ test_aliases_are_not_listed_in_command_help __________________
+test_aliases.py:871: in test_aliases_are_not_listed_in_command_help
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______________ test_aliases_are_not_shell_completion_candidates _______________
+test_aliases.py:894: in test_aliases_are_not_shell_completion_candidates
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+____________________ test_aliases_are_not_in_list_commands _____________________
+test_aliases.py:915: in test_aliases_are_not_in_list_commands
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_____________________ test_aliases_are_not_in_to_info_dict _____________________
+test_aliases.py:933: in test_aliases_are_not_in_to_info_dict
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+_______________ test_aliases_are_not_no_such_command_suggestions _______________
+test_aliases.py:963: in test_aliases_are_not_no_such_command_suggestions
+    require_alias_support()
+test_aliases.py:30: in require_alias_support
+    cmd = click.Command("_probe", aliases=["_probe_alias"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_aliases.py::test_alias_free_command_help_is_unchanged
+PASSED test_aliases.py::test_alias_free_group_help_is_unchanged
+PASSED test_aliases.py::test_alias_free_suggestions_are_unchanged
+PASSED test_aliases.py::test_alias_free_unknown_command_has_no_suggestion
+PASSED test_aliases.py::test_alias_free_list_commands_is_canonical_only
+PASSED test_aliases.py::test_alias_free_to_info_dict_shape_is_unchanged
+PASSED test_aliases.py::test_alias_free_completion_is_unchanged
+PASSED test_aliases.py::test_alias_free_hidden_command_behavior_is_unchanged
+PASSED test_aliases.py::test_alias_free_nested_invocation_is_unchanged
+PASSED test_aliases.py::test_alias_free_chain_invocation_is_unchanged
+PASSED test_aliases.py::test_custom_group_prefix_resolution_keeps_typed_info_name
+PASSED test_aliases.py::test_alias_free_direct_command_construction_is_unchanged
+PASSED tests/test_basic.py::test_basic_functionality
+PASSED tests/test_basic.py::test_param_named_help[no-collision]
+PASSED tests/test_basic.py::test_param_named_help[argument]
+PASSED tests/test_basic.py::test_param_named_help[option]
+PASSED tests/test_basic.py::test_param_named_help[custom-flags]
+PASSED tests/test_basic.py::test_param_squatting_help_option_name
+PASSED tests/test_basic.py::test_option_reusing_help_flag
+PASSED tests/test_basic.py::test_repr
+PASSED tests/test_basic.py::test_return_values
+PASSED tests/test_basic.py::test_basic_group
+PASSED tests/test_basic.py::test_group_commands_dict
+PASSED tests/test_basic.py::test_group_from_list
+PASSED tests/test_basic.py::test_string_option[args0-S:[no value]]
+PASSED tests/test_basic.py::test_string_option[args1-S:[42]]
+PASSED tests/test_basic.py::test_string_option[args2-Error: Option '--s' requires an argument.]
+PASSED tests/test_basic.py::test_string_option[args3-S:[]]
+PASSED tests/test_basic.py::test_string_option[args4-S:[\u2603]]
+PASSED tests/test_basic.py::test_int_option[args0-I:[84]]
+PASSED tests/test_basic.py::test_int_option[args1-I:[46]]
+PASSED tests/test_basic.py::test_int_option[args2-Error: Invalid value for '--i': 'x' is not a valid integer.]
+PASSED tests/test_basic.py::test_uuid_option[args0-U:[ba122011-349f-423b-873b-9d6a79c688ab]]
+PASSED tests/test_basic.py::test_uuid_option[args1-U:[821592c1-c50e-4971-9cd6-e89dc6832f86]]
+PASSED tests/test_basic.py::test_uuid_option[args2-Error: Invalid value for '--u': 'x' is not a valid UUID.]
+PASSED tests/test_basic.py::test_float_option[args0-F:[42.0]]
+PASSED tests/test_basic.py::test_float_option[--f=23.5-F:[23.5]]
+PASSED tests/test_basic.py::test_float_option[--f=x-Error: Invalid value for '--f': 'x' is not a valid float.]
+PASSED tests/test_basic.py::test_boolean_switch[args0-True-True]
+PASSED tests/test_basic.py::test_boolean_switch[args1-False-True]
+PASSED tests/test_basic.py::test_boolean_switch[args2-None-True]
+PASSED tests/test_basic.py::test_boolean_switch[args3-Sentinel.UNSET-True]
+PASSED tests/test_basic.py::test_boolean_switch[args4-True-False]
+PASSED tests/test_basic.py::test_boolean_switch[args5-False-False]
+PASSED tests/test_basic.py::test_boolean_switch[args6-None-False]
+PASSED tests/test_basic.py::test_boolean_switch[args7-Sentinel.UNSET-False]
+PASSED tests/test_basic.py::test_boolean_switch[args8-True-True]
+PASSED tests/test_basic.py::test_boolean_switch[args9-False-False]
+PASSED tests/test_basic.py::test_boolean_switch[args10-None-None]
+PASSED tests/test_basic.py::test_boolean_switch[args11-Sentinel.UNSET-False]
+PASSED tests/test_basic.py::test_boolean_flag[True-args0-True]
+PASSED tests/test_basic.py::test_boolean_flag[True-args1-True]
+PASSED tests/test_basic.py::test_boolean_flag[False-args2-True]
+PASSED tests/test_basic.py::test_boolean_flag[False-args3-False]
+PASSED tests/test_basic.py::test_boolean_flag[None-args4-True]
+PASSED tests/test_basic.py::test_boolean_flag[None-args5-None]
+PASSED tests/test_basic.py::test_boolean_conversion[1-True]
+PASSED tests/test_basic.py::test_boolean_conversion[true-True]
+PASSED tests/test_basic.py::test_boolean_conversion[t-True]
+PASSED tests/test_basic.py::test_boolean_conversion[yes-True]
+PASSED tests/test_basic.py::test_boolean_conversion[y-True]
+PASSED tests/test_basic.py::test_boolean_conversion[on-True]
+PASSED tests/test_basic.py::test_boolean_conversion[0-False]
+PASSED tests/test_basic.py::test_boolean_conversion[false-False]
+PASSED tests/test_basic.py::test_boolean_conversion[f-False]
+PASSED tests/test_basic.py::test_boolean_conversion[no-False]
+PASSED tests/test_basic.py::test_boolean_conversion[n-False]
+PASSED tests/test_basic.py::test_boolean_conversion[off-False]
+PASSED tests/test_basic.py::test_flag_value_dual_options[True-args0-upper]
+PASSED tests/test_basic.py::test_flag_value_dual_options[True-args1-lower]
+PASSED tests/test_basic.py::test_flag_value_dual_options[False-args2-upper]
+PASSED tests/test_basic.py::test_flag_value_dual_options[False-args3-lower]
+PASSED tests/test_basic.py::test_flag_value_dual_options[None-args4-upper]
+PASSED tests/test_basic.py::test_flag_value_dual_options[None-args5-lower]
+PASSED tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args6-upper]
+PASSED tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args7-lower]
+PASSED tests/test_basic.py::test_flag_value_dual_options[True-args8-lower]
+PASSED tests/test_basic.py::test_flag_value_dual_options[True-args9-upper]
+PASSED tests/test_basic.py::test_flag_value_dual_options[upper-args10-upper]
+PASSED tests/test_basic.py::test_flag_value_dual_options[lower-args11-lower]
+PASSED tests/test_basic.py::test_flag_value_dual_options[uPPer-args12-uPPer]
+PASSED tests/test_basic.py::test_flag_value_dual_options[lOwEr-args13-lOwEr]
+PASSED tests/test_basic.py::test_flag_value_dual_options[ \u1555( \u141b )\u1557 -args14- \u1555( \u141b )\u1557 ]
+PASSED tests/test_basic.py::test_flag_value_dual_options[None-args15-None]
+PASSED tests/test_basic.py::test_flag_value_dual_options[Sentinel.UNSET-args16-None]
+PASSED tests/test_basic.py::test_flag_value_dual_options[True-args17-upper]
+PASSED tests/test_basic.py::test_flag_value_dual_options[False-args18-False]
+PASSED tests/test_basic.py::test_flag_value_dual_options[42-args19-42]
+PASSED tests/test_basic.py::test_flag_value_dual_options[12.3-args20-12.3]
+PASSED tests/test_basic.py::test_file_option
+PASSED tests/test_basic.py::test_file_lazy_mode
+PASSED tests/test_basic.py::test_path_option
+PASSED tests/test_basic.py::test_choice_option
+PASSED tests/test_basic.py::test_choice_argument
+PASSED tests/test_basic.py::test_choice_argument_enum
+PASSED tests/test_basic.py::test_choice_argument_custom_type
+PASSED tests/test_basic.py::test_choice_argument_none
+PASSED tests/test_basic.py::test_choice_argument_optional_metavar
+PASSED tests/test_basic.py::test_datetime_argument_optional_metavar
+PASSED tests/test_basic.py::test_datetime_option_default
+PASSED tests/test_basic.py::test_datetime_option_custom
+PASSED tests/test_basic.py::test_required_option
+PASSED tests/test_basic.py::test_evaluation_order
+PASSED tests/test_basic.py::test_hidden_option
+PASSED tests/test_basic.py::test_hidden_command
+PASSED tests/test_basic.py::test_hidden_group
+PASSED tests/test_basic.py::test_summary_line
+PASSED tests/test_basic.py::test_help_invalid_default
+PASSED tests/test_basic.py::test_version_option_resolves_import_name_to_distribution
+PASSED tests/test_basic.py::test_version_option_ambiguous_import_name_errors
+PASSED tests/test_basic.py::test_version_option_unknown_package_errors
+PASSED tests/test_basic.py::test_custom_version_option[args0]
+PASSED tests/test_basic.py::test_custom_version_option[args1]
+PASSED tests/test_basic.py::test_custom_version_option_receives_context
+PASSED tests/test_basic.py::test_cast_multi_default[2-False-None-None]
+PASSED tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]
+PASSED tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]
+PASSED tests/test_basic.py::test_cast_multi_default[None-True-default3-expect3]
+PASSED tests/test_basic.py::test_cast_multi_default[2-True-None-expect4]
+PASSED tests/test_basic.py::test_cast_multi_default[2-True-default5-expect5]
+PASSED tests/test_basic.py::test_cast_multi_default[-1-None-None-expect6]
+PASSED tests/test_commands.py::test_other_command_invoke
+PASSED tests/test_commands.py::test_other_command_forward
+PASSED tests/test_commands.py::test_forwarded_params_consistency
+PASSED tests/test_commands.py::test_auto_shorthelp
+PASSED tests/test_commands.py::test_command_no_args_is_help
+PASSED tests/test_commands.py::test_default_maps
+PASSED tests/test_commands.py::test_group_with_args[args0-2-Error: Missing command.]
+PASSED tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]
+PASSED tests/test_commands.py::test_group_with_args[args2-0-obj=obj1\nmove\n]
+PASSED tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]
+PASSED tests/test_commands.py::test_custom_parser
+PASSED tests/test_commands.py::test_object_propagation
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params0-42]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params1-15]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params2-expected2]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params3-None]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params4-None]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params5-False]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params6-True]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params7-3.14]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params8-expected8]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params9-expected9]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params10-None]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params11-b]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params12-/tmp]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params13-False]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params14-True]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params15-0]
+PASSED tests/test_commands.py::test_other_command_invoke_with_defaults[opt_params16-secret]
+PASSED tests/test_commands.py::test_invoked_subcommand
+PASSED tests/test_commands.py::test_subcommand_metavar_marks_optional[False-False-COMMAND [ARGS]...]
+PASSED tests/test_commands.py::test_subcommand_metavar_marks_optional[False-True-[COMMAND] [ARGS]...]
+PASSED tests/test_commands.py::test_subcommand_metavar_marks_optional[True-False-COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...]
+PASSED tests/test_commands.py::test_subcommand_metavar_marks_optional[True-True-[COMMAND1] [ARGS]... [COMMAND2 [ARGS]...]...]
+PASSED tests/test_commands.py::test_aliased_command_canonical_name
+PASSED tests/test_commands.py::test_group_add_command_name
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order0-declaration_order0-expected_order0]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order1-declaration_order1-expected_order1]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order2-declaration_order2-expected_order2]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order3-declaration_order3-expected_order3]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order4-declaration_order4-expected_order4]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order5-declaration_order5-expected_order5]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order6-declaration_order6-expected_order6]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order7-declaration_order7-expected_order7]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order8-declaration_order8-expected_order8]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order9-declaration_order9-expected_order9]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order10-declaration_order10-expected_order10]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order11-declaration_order11-expected_order11]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order12-declaration_order12-expected_order12]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order13-declaration_order13-expected_order13]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order14-declaration_order14-expected_order14]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order15-declaration_order15-expected_order15]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order16-declaration_order16-expected_order16]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order17-declaration_order17-expected_order17]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order18-declaration_order18-expected_order18]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order19-declaration_order19-expected_order19]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order20-declaration_order20-expected_order20]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order21-declaration_order21-expected_order21]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order22-declaration_order22-expected_order22]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order23-declaration_order23-expected_order23]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order24-declaration_order24-expected_order24]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order25-declaration_order25-expected_order25]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order26-declaration_order26-expected_order26]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order27-declaration_order27-expected_order27]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order28-declaration_order28-expected_order28]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order29-declaration_order29-expected_order29]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order30-declaration_order30-expected_order30]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order31-declaration_order31-expected_order31]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order32-declaration_order32-expected_order32]
+PASSED tests/test_commands.py::test_iter_params_for_processing[invocation_order33-declaration_order33-expected_order33]
+PASSED tests/test_commands.py::test_get_help_option_names[default]
+PASSED tests/test_commands.py::test_get_help_option_names[order-short-long]
+PASSED tests/test_commands.py::test_get_help_option_names[order-long-short]
+PASSED tests/test_commands.py::test_get_help_option_names[order-three]
+PASSED tests/test_commands.py::test_get_help_option_names[order-three-shuffled]
+PASSED tests/test_commands.py::test_get_help_option_names[dedupe-adjacent]
+PASSED tests/test_commands.py::test_get_help_option_names[dedupe-spread]
+PASSED tests/test_commands.py::test_get_help_option_names[conflict-long]
+PASSED tests/test_commands.py::test_get_help_option_names[conflict-short]
+PASSED tests/test_commands.py::test_get_help_option_names[conflict-flag-on]
+PASSED tests/test_commands.py::test_get_help_option_names[conflict-flag-off]
+PASSED tests/test_commands.py::test_get_help_option_names[all-removed]
+PASSED tests/test_commands.py::test_get_help_option_names[dedupe-and-conflict]
+PASSED tests/test_commands.py::test_help_param_priority
+PASSED tests/test_commands.py::test_unprocessed_options
+PASSED tests/test_commands.py::test_deprecated_in_help_messages[True-CLI HELP]
+PASSED tests/test_commands.py::test_deprecated_in_help_messages[True-None]
+PASSED tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-CLI HELP]
+PASSED tests/test_commands.py::test_deprecated_in_help_messages[USE OTHER COMMAND INSTEAD-None]
+PASSED tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]
+PASSED tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]
+PASSED tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-True]
+PASSED tests/test_commands.py::test_deprecated_empty_help_no_leading_space[None-USE OTHER COMMAND INSTEAD]
+PASSED tests/test_commands.py::test_deprecated_help_text_is_not_translated
+PASSED tests/test_commands.py::test_deprecated_in_invocation[True]
+PASSED tests/test_commands.py::test_deprecated_in_invocation[USE OTHER COMMAND INSTEAD]
+PASSED tests/test_commands.py::test_command_parse_args_collects_option_prefixes
+PASSED tests/test_commands.py::test_group_parse_args_collects_base_option_prefixes
+PASSED tests/test_commands.py::test_group_invoke_collects_used_option_prefixes
+PASSED tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[EOFError]
+PASSED tests/test_commands.py::test_abort_exceptions_with_disabled_standalone_mode[KeyboardInterrupt]
+PASSED tests/test_commands.py::test_unknown_command
+PASSED tests/test_commands.py::test_suggest_possible_commands[pause-Did you mean 'push'?]
+PASSED tests/test_commands.py::test_suggest_possible_commands[decline-(Did you mean one of: 'declare', 'refine'?)]
+PASSED tests/test_custom_classes.py::test_command_context_class
+PASSED tests/test_custom_classes.py::test_context_invoke_type
+PASSED tests/test_custom_classes.py::test_context_formatter_class
+PASSED tests/test_custom_classes.py::test_group_command_class
+PASSED tests/test_custom_classes.py::test_group_group_class
+PASSED tests/test_custom_classes.py::test_group_group_class_self
+FAILED test_aliases.py::test_command_aliases_default_to_empty_tuple - Attribu...
+FAILED test_aliases.py::test_aliases_are_stored_as_an_immutable_tuple_in_declaration_order
+FAILED test_aliases.py::test_none_and_empty_sequences_mean_no_aliases - TypeE...
+FAILED test_aliases.py::test_direct_command_construction_with_aliases - TypeE...
+FAILED test_aliases.py::test_command_decorator_declares_aliases - TypeError: ...
+FAILED test_aliases.py::test_group_decorators_declare_aliases - TypeError: Co...
+FAILED test_aliases.py::test_multiple_aliases_all_dispatch_the_same_command
+FAILED test_aliases.py::test_canonical_invocation_after_alias_declaration - T...
+FAILED test_aliases.py::test_bare_string_aliases_are_rejected - TypeError: Co...
+FAILED test_aliases.py::test_non_sequence_aliases_are_rejected - TypeError: C...
+FAILED test_aliases.py::test_non_string_alias_elements_are_rejected - TypeErr...
+FAILED test_aliases.py::test_empty_alias_is_rejected - TypeError: Command.__i...
+FAILED test_aliases.py::test_whitespace_in_alias_is_rejected - TypeError: Com...
+FAILED test_aliases.py::test_option_like_alias_is_rejected - TypeError: Comma...
+FAILED test_aliases.py::test_duplicate_alias_in_one_declaration_is_rejected
+FAILED test_aliases.py::test_alias_equal_to_own_registration_key_is_rejected_by_add_command
+FAILED test_aliases.py::test_alias_equal_to_own_registration_key_is_rejected_by_group_constructor
+FAILED test_aliases.py::test_alias_equal_to_renamed_registration_key_is_rejected
+FAILED test_aliases.py::test_alias_colliding_with_another_canonical_key_is_rejected
+FAILED test_aliases.py::test_alias_colliding_with_another_alias_is_rejected
+FAILED test_aliases.py::test_new_canonical_key_colliding_with_an_existing_alias_is_rejected
+FAILED test_aliases.py::test_rejected_registration_is_atomic - TypeError: Com...
+FAILED test_aliases.py::test_canonical_overwrite_stays_silent_and_drops_replaced_aliases
+FAILED test_aliases.py::test_reregistering_same_aliased_command_under_same_key_is_allowed
+FAILED test_aliases.py::test_same_aliased_command_under_a_second_key_is_rejected
+FAILED test_aliases.py::test_group_commands_dict_resolves_aliases_and_keeps_mapping_identity
+FAILED test_aliases.py::test_group_commands_dict_validates_aliases - TypeErro...
+FAILED test_aliases.py::test_group_commands_sequence_resolves_aliases_and_drops_unnamed_commands
+FAILED test_aliases.py::test_group_commands_sequence_validates_aliases - Type...
+FAILED test_aliases.py::test_registered_name_differs_from_command_name - Type...
+FAILED test_aliases.py::test_alias_context_matches_canonical_context - TypeEr...
+FAILED test_aliases.py::test_alias_help_uses_canonical_command_path - TypeErr...
+FAILED test_aliases.py::test_default_map_is_looked_up_by_canonical_key - Type...
+FAILED test_aliases.py::test_default_map_keyed_by_alias_is_ignored - TypeErro...
+FAILED test_aliases.py::test_auto_envvar_prefix_uses_canonical_name - TypeErr...
+FAILED test_aliases.py::test_alias_invocation_does_not_mutate_command_name - ...
+FAILED test_aliases.py::test_alias_invocation_parses_parameters_like_canonical_invocation
+FAILED test_aliases.py::test_token_normalization_applies_to_alias_input - Typ...
+FAILED test_aliases.py::test_declared_alias_is_not_normalized_at_registration
+FAILED test_aliases.py::test_raw_alias_match_takes_precedence_over_normalized_lookup
+FAILED test_aliases.py::test_nested_leaf_alias_resolves_with_canonical_path
+FAILED test_aliases.py::test_chain_group_resolves_aliases_at_every_position
+FAILED test_aliases.py::test_chain_group_preserves_canonical_subcontexts - Ty...
+FAILED test_aliases.py::test_chain_group_rejects_subgroups_even_with_aliases
+FAILED test_aliases.py::test_hidden_command_is_invocable_by_alias_but_stays_hidden
+FAILED test_aliases.py::test_deprecated_command_invoked_by_alias_warns_once
+FAILED test_aliases.py::test_command_collection_resolves_source_alias_with_typed_info_name
+FAILED test_aliases.py::test_custom_get_command_is_not_rewritten_without_a_declared_alias
+FAILED test_aliases.py::test_aliases_are_not_listed_in_parent_help - TypeErro...
+FAILED test_aliases.py::test_aliases_are_not_listed_in_command_help - TypeErr...
+FAILED test_aliases.py::test_aliases_are_not_shell_completion_candidates - Ty...
+FAILED test_aliases.py::test_aliases_are_not_in_list_commands - TypeError: Co...
+FAILED test_aliases.py::test_aliases_are_not_in_to_info_dict - TypeError: Com...
+FAILED test_aliases.py::test_aliases_are_not_no_such_command_suggestions - Ty...
+======================== 54 failed, 231 passed in 1.98s ========================

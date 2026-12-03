@@ -1,0 +1,22 @@
+[
+  "tests/test_basic.py::test_param_named_help[no-collision]",
+  "tests/test_basic.py::test_param_named_help[argument]",
+  "tests/test_basic.py::test_param_named_help[option]",
+  "tests/test_basic.py::test_cast_multi_default[2-False-None-None]",
+  "tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]",
+  "tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]",
+  "tests/test_commands.py::test_forwarded_params_consistency",
+  "tests/test_commands.py::test_get_help_option_names[default]",
+  "tests/test_commands.py::test_get_help_option_names[order-short-long]",
+  "tests/test_commands.py::test_get_help_option_names[order-long-short]",
+  "tests/test_commands.py::test_group_add_command_name",
+  "tests/test_commands.py::test_other_command_forward",
+  "tests/test_basic.py::test_group_commands_dict",
+  "tests/test_basic.py::test_group_from_list",
+  "tests/test_basic.py::test_help_invalid_default",
+  "tests/test_commands.py::test_custom_parser",
+  "tests/test_commands.py::test_aliased_command_canonical_name",
+  "tests/test_commands.py::test_command_no_args_is_help",
+  "tests/test_commands.py::test_unknown_command",
+  "tests/test_custom_classes.py::test_context_invoke_type"
+]

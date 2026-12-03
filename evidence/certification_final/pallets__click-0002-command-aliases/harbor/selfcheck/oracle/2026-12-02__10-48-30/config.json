@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__10-48-30",
+    "jobs_dir": "submission\\evidence\\certification_final\\pallets__click-0002-command-aliases\\harbor\\selfcheck\\oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "submission\\generated_tasks\\pallets__click-0002-command-aliases"
+        }
+    ]
+}

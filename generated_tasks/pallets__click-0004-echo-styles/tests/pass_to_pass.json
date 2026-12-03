@@ -1,0 +1,22 @@
+[
+  "tests/test_utils/test_echo.py::test_echo_color_flag",
+  "tests/test_termui.py::test_prompt_and_confirm_ansi_respects_color[confirm-no-color]",
+  "tests/test_termui.py::test_prompt_and_confirm_ansi_respects_color[confirm-color]",
+  "tests/test_termui.py::test_prompt_and_confirm_ansi_respects_color[prompt-no-color]",
+  "tests/test_termui.py::test_get_pager_file_nullpager_keeps_stringio_stream",
+  "tests/test_utils/test_style.py::test_styling[styles0--]",
+  "tests/test_utils/test_style.py::test_styling[styles0--38;5;91m]",
+  "tests/test_utils/test_style.py::test_styling[styles0--x\\ny]",
+  "tests/test_utils/test_style.py::test_unstyle_exception_message",
+  "tests/test_utils/test_style.py::test_styling_invalid_color[-fg]",
+  "tests/test_utils/test_style.py::test_styling_invalid_color[-bg]",
+  "tests/test_utils/test_style.py::test_styling_invalid_color[banana-fg]",
+  "tests/test_custom_classes.py::test_context_formatter_class",
+  "tests/test_testing.py::test_with_color",
+  "tests/test_testing.py::test_with_color_errors",
+  "tests/test_basic.py::test_cast_multi_default[2-False-None-None]",
+  "tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]",
+  "tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]",
+  "tests/test_basic.py::test_help_invalid_default",
+  "tests/test_basic.py::test_param_named_help[no-collision]"
+]

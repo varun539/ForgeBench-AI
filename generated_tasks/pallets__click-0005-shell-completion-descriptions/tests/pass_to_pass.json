@@ -1,0 +1,22 @@
+[
+  "tests/test_shell_completion.py::test_argument_default",
+  "tests/test_shell_completion.py::test_argument_nargs",
+  "tests/test_shell_completion.py::test_argument_order",
+  "tests/test_shell_completion.py::test_choice_case_sensitive[False-expect0]",
+  "tests/test_shell_completion.py::test_choice_case_sensitive[True-expect1]",
+  "tests/test_shell_completion.py::test_choice_conflicting_prefix",
+  "tests/test_shell_completion.py::test_choice_special_characters",
+  "tests/test_shell_completion.py::test_double_dash",
+  "tests/test_shell_completion.py::test_flag_option_with_nargs_option",
+  "tests/test_shell_completion.py::test_hidden",
+  "tests/test_shell_completion.py::test_option_flag",
+  "tests/test_shell_completion.py::test_option_multiple",
+  "tests/test_shell_completion.py::test_option_nargs",
+  "tests/test_shell_completion.py::test_type_choice",
+  "tests/test_arguments.py::test_multiple_param_decls_not_allowed",
+  "tests/test_options.py::test_case_insensitive_choice",
+  "tests/test_options.py::test_case_insensitive_choice_returned_exactly",
+  "tests/test_options.py::test_choice_default_rendering[choices0-bar-bar]",
+  "tests/test_options.py::test_choice_default_rendering[choices1-random-random]",
+  "tests/test_options.py::test_choice_default_rendering[choices2-None-None]"
+]

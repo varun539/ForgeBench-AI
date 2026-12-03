@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-01__08-42-02",
+    "jobs_dir": "evidence\\phase4b\\certification\\pallets__click-0001-prog-placeholder\\harbor\\mutation\\mutant",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-o33r6gen\\pallets__click-0001-prog-placeholder"
+        }
+    ]
+}

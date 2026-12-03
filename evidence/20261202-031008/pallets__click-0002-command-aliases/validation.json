@@ -1,0 +1,33 @@
+{
+  "instance_id": "pallets__click-0002-command-aliases",
+  "lint_ok": true,
+  "manifest_ok": true,
+  "oracle_reward": 1.0,
+  "nop_reward": 0.0,
+  "mutation_ok": true,
+  "infra_error": null,
+  "errors": [],
+  "evidence": {
+    "selfcheck": {
+      "oracle": 1.0,
+      "nop": 0.0
+    }
+  },
+  "mutation": {
+    "detected": true,
+    "operator": "remove_raise",
+    "symbol": "Command.__init__",
+    "path": "src/click/core.py",
+    "line": 1086,
+    "behavior_broken": "the error raised in Command.__init__ is no longer raised, so the rejection path the feature specifies cannot happen",
+    "mutated_patch_sha256": "37337322fc332fe2fe4ebdb85907304f0f254b46616f3d21b7dc034eb8b87055",
+    "mutant_reward": 0.0,
+    "mutant_f2p_passed": 0,
+    "mutant_f2p_total": 34,
+    "mutant_p2p_passed": 20,
+    "mutant_p2p_total": 20,
+    "gold_restored": true
+  },
+  "ok": true,
+  "wall_seconds": 266.5
+}

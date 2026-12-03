@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "submission\\generated_tasks\\pallets__click-0001-option-constraints"
+    },
+    "trial_name": "pallets__click-0001-option-const__6orMkbc",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0001-option-constraints\\harbor\\selfcheck\\nop\\2026-12-02__10-44-53",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "b46535e2-2cfc-4dde-ace8-a31eb00fbf9f"
+}

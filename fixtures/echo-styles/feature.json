@@ -1,0 +1,15 @@
+{
+  "slug": "echo-styles",
+  "category": "output-formatting",
+  "title": "Echo style presets",
+  "source_files_to_modify": [
+    "src/click/termui.py"
+  ],
+  "source_files_to_add": [],
+  "regression_test_files": [
+    "tests/test_utils/test_echo.py",
+    "tests/test_basic.py"
+  ],
+  "new_test_file": "test_echo_styles.py",
+  "extension_point": "click.style preset styles; click.secho style presets"
+}

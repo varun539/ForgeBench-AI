@@ -1,0 +1,46 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -638,8 +638,18 @@
+     raise ValueError(_("Unknown color {colour!r}").format(colour=color))
+ 
+ 
+-def style(
+-    text: t.Any,
++STYLE_PRESETS: dict[str, dict[str, t.Any]] = {
++    "success": {"fg": "green"},
++    "warning": {"fg": "yellow"},
++    "error": {"fg": "red"},
++    "info": {"fg": "blue"},
++    "bold": {"bold": True},
++    "dim": {"dim": True},
++}
++
++
++def style(    text: t.Any,
++    style: str | None = None,
+     fg: int | tuple[int, int, int] | str | None = None,
+     bg: int | tuple[int, int, int] | str | None = None,
+     bold: bool | None = None,
+@@ -734,6 +744,21 @@
+     """
+     if not isinstance(text, str):
+         text = str(text)
++
++    if style is not None:
++        if style not in STYLE_PRESETS:
++            raise ValueError(f"Unknown style: {style!r}")
++        preset = STYLE_PRESETS[style]
++        fg = preset.get("fg", fg)
++        bg = preset.get("bg", bg)
++        bold = preset.get("bold", bold)
++        dim = preset.get("dim", dim)
++        underline = preset.get("underline", underline)
++        overline = preset.get("overline", overline)
++        italic = preset.get("italic", italic)
++        blink = preset.get("blink", blink)
++        reverse = preset.get("reverse", reverse)
++        strikethrough = preset.get("strikethrough", strikethrough)
+ 
+     bits = []
+ 

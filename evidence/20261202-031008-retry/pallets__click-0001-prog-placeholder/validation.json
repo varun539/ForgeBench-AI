@@ -1,0 +1,33 @@
+{
+  "instance_id": "pallets__click-0001-prog-placeholder",
+  "lint_ok": true,
+  "manifest_ok": true,
+  "oracle_reward": 1.0,
+  "nop_reward": 0.0,
+  "mutation_ok": true,
+  "infra_error": null,
+  "errors": [],
+  "evidence": {
+    "selfcheck": {
+      "oracle": 1.0,
+      "nop": 0.0
+    }
+  },
+  "mutation": {
+    "detected": true,
+    "operator": "invert_condition",
+    "symbol": "Command.format_help_text",
+    "path": "src/click/core.py",
+    "line": 1280,
+    "behavior_broken": "the branch condition in Command.format_help_text is inverted, so the feature takes the opposite decision for that input",
+    "mutated_patch_sha256": "cb80d1aeee22f6dff166b0e8b39496c36db005dbadf1f1b7228191d000a6c947",
+    "mutant_reward": 0.0,
+    "mutant_f2p_passed": 0,
+    "mutant_f2p_total": 24,
+    "mutant_p2p_passed": 20,
+    "mutant_p2p_total": 20,
+    "gold_restored": true
+  },
+  "ok": true,
+  "wall_seconds": 424.7
+}

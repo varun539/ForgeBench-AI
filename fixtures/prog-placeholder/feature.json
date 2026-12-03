@@ -1,0 +1,16 @@
+{
+  "slug": "prog-placeholder",
+  "category": "help-output",
+  "title": "Program placeholder in help text",
+  "source_files_to_modify": [
+    "src/click/core.py"
+  ],
+  "source_files_to_add": [],
+  "regression_test_files": [
+    "tests/test_basic.py",
+    "tests/test_core.py",
+    "tests/test_commands.py"
+  ],
+  "new_test_file": "test_outputs.py",
+  "extension_point": "click.Command.get_help; click.Command.get_short_help_str"
+}

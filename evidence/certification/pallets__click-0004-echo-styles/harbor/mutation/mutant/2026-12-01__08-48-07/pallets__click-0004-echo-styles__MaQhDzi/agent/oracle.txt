@@ -1,0 +1,13 @@
+Checking patch src/click/termui.py...
+error: while searching for:
+    raise ValueError(_("Unknown color {colour!r}").format(colour=color))?
+?
+?
+def style(?
+    text: t.Any,?
+    fg: int | tuple[int, int, int] | str | None = None,?
+    bg: int | tuple[int, int, int] | str | None = None,?
+    bold: bool | None = None,?
+
+error: patch failed: src/click/termui.py:638
+error: src/click/termui.py: patch does not apply

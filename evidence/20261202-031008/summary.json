@@ -1,0 +1,129 @@
+{
+  "started": "2026-12-02T03:10:35Z",
+  "docker": {
+    "docker_available": true,
+    "docker_server_version": "29.9.3",
+    "docker_error": null,
+    "harbor_available": true,
+    "harbor_version": "0.25.0"
+  },
+  "base_health": {
+    "healthy": true,
+    "passed": 2351,
+    "failed": 0,
+    "errors": 0,
+    "returncode": 0,
+    "summary": "2351 passed, 107 skipped, 31000 deselected, 1 xfailed in 12.55s"
+  },
+  "packages": [
+    {
+      "instance_id": "pallets__click-0001-option-constraints",
+      "ok": true,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": true,
+      "mutation": {
+        "detected": true,
+        "operator": "remove_raise",
+        "symbol": "_validate_parameter_constraint_declarations",
+        "path": "src/click/core.py",
+        "line": 985,
+        "behavior_broken": "the error raised in _validate_parameter_constraint_declarations is no longer raised, so the rejection path the feature specifies cannot happen",
+        "mutated_patch_sha256": "3a8e6480f4abffa3f25b5d65a0ee615da250adbbc6804c0e153e59e02326e878",
+        "mutant_reward": 0.0,
+        "mutant_f2p_passed": 0,
+        "mutant_f2p_total": 48,
+        "mutant_p2p_passed": 20,
+        "mutant_p2p_total": 20,
+        "gold_restored": true
+      },
+      "infra_error": null,
+      "errors": [],
+      "wall_seconds": 191.4
+    },
+    {
+      "instance_id": "pallets__click-0001-prog-placeholder",
+      "ok": false,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": null,
+      "mutation": {},
+      "infra_error": "oracle: no grading produced (rc=1); Docker daemon is not running. Please start Docker and try again.",
+      "errors": [],
+      "wall_seconds": 135.0
+    },
+    {
+      "instance_id": "pallets__click-0002-command-aliases",
+      "ok": true,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": true,
+      "mutation": {
+        "detected": true,
+        "operator": "remove_raise",
+        "symbol": "Command.__init__",
+        "path": "src/click/core.py",
+        "line": 1086,
+        "behavior_broken": "the error raised in Command.__init__ is no longer raised, so the rejection path the feature specifies cannot happen",
+        "mutated_patch_sha256": "37337322fc332fe2fe4ebdb85907304f0f254b46616f3d21b7dc034eb8b87055",
+        "mutant_reward": 0.0,
+        "mutant_f2p_passed": 0,
+        "mutant_f2p_total": 34,
+        "mutant_p2p_passed": 20,
+        "mutant_p2p_total": 20,
+        "gold_restored": true
+      },
+      "infra_error": null,
+      "errors": [],
+      "wall_seconds": 266.5
+    },
+    {
+      "instance_id": "pallets__click-0004-echo-styles",
+      "ok": true,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": true,
+      "mutation": {
+        "detected": true,
+        "operator": "remove_raise",
+        "symbol": "style",
+        "path": "src/click/termui.py",
+        "line": 750,
+        "behavior_broken": "the error raised in style is no longer raised, so the rejection path the feature specifies cannot happen",
+        "mutated_patch_sha256": "7744e75e733848bd566985658e098e0761a5d6326e186845d51e0989b3e23977",
+        "mutant_reward": 0.0,
+        "mutant_f2p_passed": 0,
+        "mutant_f2p_total": 9,
+        "mutant_p2p_passed": 20,
+        "mutant_p2p_total": 20,
+        "gold_restored": true
+      },
+      "infra_error": null,
+      "errors": [],
+      "wall_seconds": 448.0
+    },
+    {
+      "instance_id": "pallets__click-0005-shell-completion-descriptions",
+      "ok": false,
+      "lint_ok": true,
+      "manifest_ok": true,
+      "oracle": 1.0,
+      "nop": 0.0,
+      "mutation_detected": null,
+      "mutation": {},
+      "infra_error": "oracle: no grading produced (rc=1); Docker daemon is not running. Please start Docker and try again.",
+      "errors": [],
+      "wall_seconds": 418.6
+    }
+  ],
+  "finished": "2026-12-02T03:34:55Z",
+  "all_ok": false
+}

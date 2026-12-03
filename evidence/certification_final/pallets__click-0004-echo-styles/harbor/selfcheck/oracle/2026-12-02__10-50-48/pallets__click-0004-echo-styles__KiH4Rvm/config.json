@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "submission\\generated_tasks\\pallets__click-0004-echo-styles"
+    },
+    "trial_name": "pallets__click-0004-echo-styles__KiH4Rvm",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0004-echo-styles\\harbor\\selfcheck\\oracle\\2026-12-02__10-50-48",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a69f1494-ef1a-4b64-aa32-5214edb6c0a5"
+}

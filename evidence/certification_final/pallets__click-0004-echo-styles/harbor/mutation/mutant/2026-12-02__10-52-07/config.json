@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-02__10-52-07",
+    "jobs_dir": "submission\\evidence\\certification_final\\pallets__click-0004-echo-styles\\harbor\\mutation\\mutant",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-otgd1lkv\\pallets__click-0004-echo-styles"
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-01__08-46-05",
+    "jobs_dir": "evidence\\phase4b\\certification\\pallets__click-0003-option-constraints\\harbor\\mutation\\mutant",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-qhz2_pw6\\pallets__click-0003-option-constraints"
+        }
+    ]
+}

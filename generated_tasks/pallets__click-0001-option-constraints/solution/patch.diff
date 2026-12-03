@@ -1,0 +1,233 @@
+diff --git a/src/click/core.py b/src/click/core.py
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -957,6 +957,117 @@
+         return self._parameter_source.get(name)
+ 
+ 
++def _validate_parameter_constraint_declarations(
++    params: cabc.Sequence[Parameter],
++) -> None:
++    """Validate constraint references once a command's parameters are known.
++
++    Constraint targets are parameter destinations, not command-line
++    spellings.  Validation is deferred until the complete parameter list is
++    available so that an individual :class:`Option` constructor cannot
++    prematurely reject a reference to an option declared later.
++    """
++    destinations: dict[str, list[Parameter]] = {}
++
++    for param in params:
++        if param.name is not None:
++            destinations.setdefault(param.name, []).append(param)
++
++    for param in params:
++        conflicts_with = getattr(param, "conflicts_with", ())
++        requires = getattr(param, "requires", ())
++        references = (*conflicts_with, *requires)
++
++        if not references:
++            continue
++
++        if len(destinations.get(param.name, ())) != 1:
++            raise ValueError(
++                f"The {param.param_type_name} "
++                f"{param.human_readable_name!r} declares constraints but its "
++                "destination is ambiguous."
++            )
++
++        for name in references:
++            if name == param.name:
++                raise ValueError(
++                    f"The {param.param_type_name} "
++                    f"{param.human_readable_name!r} cannot refer to itself."
++                )
++
++            targets = destinations.get(name)
++
++            if not targets:
++                raise ValueError(
++                    f"The {param.param_type_name} "
++                    f"{param.human_readable_name!r} refers to unknown "
++                    f"parameter {name!r}."
++                )
++
++            if len(targets) != 1 or not isinstance(targets[0], Option):
++                raise ValueError(
++                    f"The {param.param_type_name} "
++                    f"{param.human_readable_name!r} must refer to a unique "
++                    f"option destination, but {name!r} is ambiguous or not "
++                    "an option."
++                )
++
++
++def _parameter_is_provided(ctx: Context, param: Parameter) -> bool:
++    """Whether a parameter was explicitly supplied by the user.
++
++    Presence is decided from :class:`ParameterSource`, never from the
++    truthiness of the value: an explicit ``--no-flag`` counts, while a
++    ``default`` or ``default_map`` value does not.
++    """
++    if param.name is None:
++        return False
++
++    source = ctx.get_parameter_source(param.name)
++    return source is not None and source < ParameterSource.DEFAULT_MAP
++
++
++def _check_parameter_constraints(
++    ctx: Context, params: cabc.Sequence[Parameter]
++) -> None:
++    """Enforce ``conflicts_with`` and ``requires`` for a parsed command.
++
++    Runs after every parameter has been parsed and its source recorded, so
++    the result is independent of declaration and command-line order.
++    Conflicts take precedence over unmet requirements.
++    """
++    by_name = {param.name: param for param in params if param.name is not None}
++    provided = {
++        param.name for param in params if _parameter_is_provided(ctx, param)
++    }
++
++    for param in params:
++        if param.name not in provided:
++            continue
++
++        for name in getattr(param, "conflicts_with", ()):
++            if name in provided:
++                other = by_name[name]
++                raise UsageError(
++                    f"Option {param.get_error_hint(ctx)} conflicts with "
++                    f"option {other.get_error_hint(ctx)}.",
++                    ctx=ctx,
++                )
++
++    for param in params:
++        if param.name not in provided:
++            continue
++
++        for name in getattr(param, "requires", ()):
++            if name not in provided:
++                other = by_name[name]
++                raise UsageError(
++                    f"Option {param.get_error_hint(ctx)} requires option "
++                    f"{other.get_error_hint(ctx)}.",
++                    ctx=ctx,
++                )
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1067,6 +1178,7 @@
+         #: should show up in the help page and execute.  Eager parameters
+         #: will automatically be handled before non eager ones.
+         self.params = params or []
++        _validate_parameter_constraint_declarations(self.params)
+         self.help = help
+         self.epilog = epilog
+         self.options_metavar = options_metavar
+@@ -1395,6 +1507,10 @@
+ 
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
++
++        if not ctx.resilient_parsing:
++            _check_parameter_constraints(ctx, self.get_params(ctx))
++
+         return args
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+@@ -2888,6 +3004,47 @@
+         return self.type.shell_complete(ctx, self, incomplete)
+ 
+ 
++def _normalize_constraint_names(
++    value: cabc.Sequence[str] | None, keyword: str
++) -> tuple[str, ...]:
++    """Validate and freeze an option constraint declaration.
++
++    Only ordered sequences of strings are accepted.  Bare strings and bytes
++    are rejected because iterating them would silently split characters;
++    mappings and unordered collections are rejected because declaration
++    order would be undefined.
++    """
++    if value is None:
++        return ()
++
++    if isinstance(value, (str, bytes)) or not isinstance(value, (list, tuple)):
++        raise TypeError(
++            f"'{keyword}' must be a list or tuple of strings, not "
++            f"{type(value).__name__!r}."
++        )
++
++    names: list[str] = []
++    seen: set[str] = set()
++
++    for name in value:
++        if not isinstance(name, str):
++            raise TypeError(
++                f"'{keyword}' must contain only strings, not "
++                f"{type(name).__name__!r}."
++            )
++
++        if not name or not name.strip():
++            raise ValueError(f"'{keyword}' contains an empty parameter name.")
++
++        if name in seen:
++            raise ValueError(f"'{keyword}' contains duplicate name {name!r}.")
++
++        seen.add(name)
++        names.append(name)
++
++    return tuple(names)
++
++
+ class Option(Parameter):
+     """Options are usually optional values on the command line and
+     have some extra features that arguments don't have.
+@@ -2932,6 +3089,10 @@
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: parameter destinations that may not be provided
++        together with this option.  Declarations are symmetric at runtime.
++    :param requires: parameter destinations that must also be provided when
++        this option is provided.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2967,6 +3128,8 @@
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
++    conflicts_with: tuple[str, ...]
++    requires: tuple[str, ...]
+ 
+     _flag_needs_value: bool
+     is_flag: bool
+@@ -2996,6 +3159,8 @@
+         type: types.ParamType[t.Any] | t.Any | None = None,
+         help: str | None = None,
+         hidden: bool = False,
++        conflicts_with: cabc.Sequence[str] | None = None,
++        requires: cabc.Sequence[str] | None = None,
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
+@@ -3009,6 +3174,15 @@
+             help=help,
+             **attrs,
+         )
++
++        #: Parameter destinations this option may not be combined with.
++        #: Stored as an immutable tuple in declaration order; reference
++        #: validation happens once the command's parameter list is known.
++        self.conflicts_with = _normalize_constraint_names(
++            conflicts_with, "conflicts_with"
++        )
++        #: Parameter destinations that must also be provided with this option.
++        self.requires = _normalize_constraint_names(requires, "requires")
+ 
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.

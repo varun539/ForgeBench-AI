@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "generated_tasks\\accepted\\pallets__click-0005-shell-completion-descriptions"
+    },
+    "trial_name": "pallets__click-0005-shell-comple__kq6yUFV",
+    "trials_dir": "evidence\\phase4b\\20261202-031008-retry3\\pallets__click-0005-shell-completion-descriptions\\harbor\\selfcheck\\oracle\\2026-12-02__09-32-57",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "8a68e77d-767c-4243-9c84-13f63dcc8dbd"
+}

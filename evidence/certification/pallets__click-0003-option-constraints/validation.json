@@ -1,0 +1,33 @@
+{
+  "instance_id": "pallets__click-0003-option-constraints",
+  "lint_ok": true,
+  "manifest_ok": true,
+  "oracle_reward": 1.0,
+  "nop_reward": 0.0,
+  "mutation_ok": true,
+  "infra_error": null,
+  "errors": [],
+  "evidence": {
+    "selfcheck": {
+      "oracle": 1.0,
+      "nop": 0.0
+    }
+  },
+  "mutation": {
+    "detected": true,
+    "operator": "remove_raise",
+    "symbol": "_validate_parameter_constraint_declarations",
+    "path": "src/click/core.py",
+    "line": 985,
+    "behavior_broken": "the error raised in _validate_parameter_constraint_declarations is no longer raised, so the rejection path the feature specifies cannot happen",
+    "mutated_patch_sha256": "3a8e6480f4abffa3f25b5d65a0ee615da250adbbc6804c0e153e59e02326e878",
+    "mutant_reward": 0.0,
+    "mutant_f2p_passed": 0,
+    "mutant_f2p_total": 48,
+    "mutant_p2p_passed": 20,
+    "mutant_p2p_total": 20,
+    "gold_restored": true
+  },
+  "ok": true,
+  "wall_seconds": 133.8
+}

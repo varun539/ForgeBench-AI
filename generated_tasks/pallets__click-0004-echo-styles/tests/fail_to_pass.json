@@ -1,0 +1,11 @@
+[
+  "test_echo_styles.py::test_secho_with_style",
+  "test_echo_styles.py::test_style_bold_preset",
+  "test_echo_styles.py::test_style_dim_preset",
+  "test_echo_styles.py::test_style_error_preset",
+  "test_echo_styles.py::test_style_info_preset",
+  "test_echo_styles.py::test_style_preset_overrides_individual_params",
+  "test_echo_styles.py::test_style_success_preset",
+  "test_echo_styles.py::test_style_warning_preset",
+  "test_echo_styles.py::test_unknown_style_raises"
+]

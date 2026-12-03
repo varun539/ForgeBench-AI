@@ -1,0 +1,6 @@
+[PASS] pallets__click-0001-prog-placeholder oracle=1.0 nop=0.0 mutation=True (123.0s)
+[PASS] pallets__click-0002-command-aliases oracle=1.0 nop=0.0 mutation=True (113.2s)
+[PASS] pallets__click-0003-option-constraints oracle=1.0 nop=0.0 mutation=True (133.8s)
+[PASS] pallets__click-0004-echo-styles oracle=1.0 nop=0.0 mutation=True (163.2s)
+
+evidence: evidence\phase4b\certification

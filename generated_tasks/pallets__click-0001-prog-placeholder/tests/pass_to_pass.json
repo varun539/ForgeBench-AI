@@ -1,0 +1,22 @@
+[
+  "tests/test_basic.py::test_param_named_help[no-collision]",
+  "tests/test_basic.py::test_param_named_help[argument]",
+  "tests/test_basic.py::test_param_named_help[option]",
+  "tests/test_basic.py::test_cast_multi_default[2-False-None-None]",
+  "tests/test_basic.py::test_cast_multi_default[2-False-default1-expect1]",
+  "tests/test_basic.py::test_cast_multi_default[None-True-None-expect2]",
+  "tests/test_commands.py::test_get_help_option_names[default]",
+  "tests/test_commands.py::test_get_help_option_names[order-short-long]",
+  "tests/test_commands.py::test_get_help_option_names[order-long-short]",
+  "tests/test_commands.py::test_group_add_command_name",
+  "tests/test_basic.py::test_help_invalid_default",
+  "tests/test_commands.py::test_custom_parser",
+  "tests/test_commands.py::test_command_no_args_is_help",
+  "tests/test_custom_classes.py::test_context_invoke_type",
+  "tests/test_defaults.py::test_lookup_default_callable_in_default_map",
+  "tests/test_arguments.py::test_required_argument[-False-]",
+  "tests/test_arguments.py::test_required_argument[foo-False-foo]",
+  "tests/test_arguments.py::test_required_argument[12-False-12_0]",
+  "tests/test_options.py::test_required_option[Sentinel.UNSET-True-None]",
+  "tests/test_options.py::test_required_option[None-False-None]"
+]

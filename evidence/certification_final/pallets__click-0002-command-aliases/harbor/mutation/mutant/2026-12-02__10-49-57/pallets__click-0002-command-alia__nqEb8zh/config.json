@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "C:\\Users\\VARUN\\AppData\\Local\\Temp\\fb-mut-d2fm36u4\\pallets__click-0002-command-aliases"
+    },
+    "trial_name": "pallets__click-0002-command-alia__nqEb8zh",
+    "trials_dir": "submission\\evidence\\certification_final\\pallets__click-0002-command-aliases\\harbor\\mutation\\mutant\\2026-12-02__10-49-57",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "ac4c5943-4b58-4488-bba8-ebd561c43186"
+}

@@ -1,0 +1,13 @@
+{
+  "instance_id": "pallets__click-0001-prog-placeholder",
+  "lint_ok": true,
+  "manifest_ok": true,
+  "oracle_reward": null,
+  "nop_reward": null,
+  "mutation_ok": null,
+  "infra_error": "oracle: no grading produced (rc=1); Docker daemon is not running. Please start Docker and try again.",
+  "errors": [],
+  "evidence": {},
+  "mutation": {},
+  "ok": false
+}

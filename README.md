@@ -96,7 +96,7 @@ cd ForgeBench-AI
 uv sync
 ```
 
-The repository currently does not include a committed `uv.lock`. On first setup, uv resolves the dependencies declared in `pyproject.toml` and creates a local lockfile. For strict dependency reproducibility across machines, commit the generated `uv.lock` after verifying the clean installation.
+The repository includes a committed `uv.lock` generated with Python 3.12. Use `uv sync --locked` to install the exact resolved dependency set without changing the lockfile.
 
 Optional model-backed stages and the benchmark read API keys from environment variables / a local `.env` file. A safe template is provided as `.env.example`:
 

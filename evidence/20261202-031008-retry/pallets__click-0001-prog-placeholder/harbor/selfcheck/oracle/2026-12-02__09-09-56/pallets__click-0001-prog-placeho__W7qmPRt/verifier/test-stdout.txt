@@ -1,8 +1,0 @@
-{
-  "reward": 1.0,
-  "f2p_passed": 24,
-  "f2p_total": 24,
-  "p2p_passed": 20,
-  "p2p_total": 20,
-  "resolved": true
-}

@@ -1,7 +1,0 @@
-{
-  "docker_available": true,
-  "docker_server_version": "29.9.3",
-  "docker_error": null,
-  "harbor_available": true,
-  "harbor_version": "0.25.0"
-}

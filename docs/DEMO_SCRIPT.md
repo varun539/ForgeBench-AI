@@ -2,133 +2,121 @@
 
 **Team:** The Boys  
 **Track:** Track 1 — Coding Task Factory  
-**Repository:** `pallets/click` @ `8.5.1` (commit `cf19179e`)
+**Repository:** `pallets/click` 8.5.1  
+**Base commit:** `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
 
----
+This script is for the participant kit's 10-minute presentation + live-demo slot. The separate portal Demo Video Link can use an edited recording of the same real execution.
 
-## 0:00–0:45  Hook & Problem Statement
-- "We built a **task factory**, not a task template."
-- Input: one pinned repo. Output: **five substantively different, mechanically sound, hard** Harbor tasks.
-- Key claim: every task passes **oracle=1.0, nop=0.0, mutation-detected** — proven by execution, not assertion.
+## 0:00–0:45 — Introduction and problem
 
----
+**Show:** ForgeBench AI title, team name and repository.
 
-## 0:45–1:30  Architecture Overview (1 slide)
-```
-explore → demand → propose → validate → spec → tests → generate → factory gates → package
-```
-- **Offline FixtureDraftProvider** produced the final 5 packages (0 model calls, 0 tokens).
-- Model-backed path (`ModelDraftProvider` + two coding agents) is implemented but **not used** for the final run — transparency first.
-- All gates enforced in `factory.py`: structure, gold-applies, oracle, nop, mutation, base-health, P2P.
+**Say:**  
+"We are Team The Boys, and this is ForgeBench AI. It is a command-line task factory that turns a pinned software repository into structured Harbor coding tasks. A reliable coding task needs more than a prompt: it needs an unambiguous specification, a reference implementation, feature tests, regression tests, a reproducible environment and grading logic."
 
----
+## 0:45–1:30 — Architecture
 
-## 1:30–3:00  The Five Tasks — Why They're Different (2 slides)
-| # | Package | Capability | Subsystem | Behavioral Shape | Integration Depth |
-|---|---------|------------|-----------|------------------|-------------------|
-| 1 | `prog-placeholder` | `%(prog)s` interpolation | `core.py` help | Pure output transform | Shallow |
-| 2 | `command-aliases` | Declarative aliases | `core.py` command reg/resolution | Stateful + identity preservation | **Deep** |
-| 3 | `option-constraints` | `conflicts_with`/`requires` | `core.py` option parsing | Constraint solving + precedence | **Deep** |
-| 4 | `echo-styles` | Named style presets | `termui.py` | Pure function + preset precedence | Shallow–moderate |
-| 5 | `shell-completion-descriptions` | `completion_descriptions` on `Choice` | `types.py` → `shell_completion.py` | Data plumbing + eager validation | Moderate |
+**Show:** [Architecture document](ARCHITECTURE.md) and the pipeline diagram.
 
-**Four axes of variation:** capability, behavioral shape, subsystem, integration depth.  
-A solver cannot reuse one implementation for another.
+**Say:**  
+"Our pipeline separates drafting from validation. It prepares the feature and test material, constructs reference and test patches, then checks package structure, patch applicability, feature behavior, regression behavior and mutation detection before accepting a task."
 
----
+**Disclose:**  
+"The final five submitted packages were materialized using our offline FixtureDraftProvider from previously certified fixture material. That final generation run made zero model API calls. The model-backed authoring path and coding-agent integrations are implemented but were not used for these five final packages."
 
-## 3:00–4:30  Soundness Evidence (live demo)
-```bash
-# Structure lint
-python kit/harness/check_structure.py generated_tasks/pallets__click-0001-prog-placeholder
-# → 0 errors, 0 warnings (all 5 packages)
+## 1:30–3:00 — The five task capabilities
 
-# Full Harbor certification (oracle/nop/mutation)
-python scripts/certify.py --tasks generated_tasks/pallets__click-0001-prog-placeholder ... --require-count 5
-# → All 5: oracle=1.0, nop=0.0, mutation_ok=True
-```
-- Evidence preserved under `evidence/certification_final/<package>/`
-- Mutation: real behavior-breaking operator applied, feature tests detect it.
-- Base-health: existing click suite passes at pinned commit.
+**Show:** `generated_tasks/` and [Variation strategy](VARIATION.md).
 
----
+Briefly introduce:
+1. Program-name placeholder substitution in command help and epilog.
+2. Declarative command aliases.
+3. Cross-option `requires` and `conflicts_with` constraints.
+4. Named terminal output style presets.
+5. Shell-completion descriptions for choices.
 
-## 4:30–5:30  Generation Transparency (1 slide)
-- `pipeline_run.json` records **model_calls: 0**, **tokens: 0** for every task.
-- Generation provider: `FixtureDraftProvider (offline)` — reuses certified fixtures.
-- No API keys used, no model invocations, no fabricated usage.
-- Benchmark model (`anthropic/claude-haiku-5-5`, `terminus-2`, k=3) **not run** — finalist API credits reserved.
+Explain that these cover different Click subsystems and behavioral shapes, rather than five rewordings of one feature.
 
----
+## 3:00–5:00 — Live generation
 
-## 5:30–6:30  Reproducibility (live demo)
-```bash
-git clone <submission> && cd <submission>
-uv sync
-uv pip install pytest
-export PYTHONUTF8=1
-python -m pipeline.cli generate --n 5 --skip-base-health
-# → Reproduces the same 5 packages from fixtures/ (deterministic)
-python kit/harness/validate_submission.py submission
-# → 0 errors, 0 warnings
+**Show:** PowerShell terminal, Docker availability and the real generation command.
+
+First confirm the environment:
+
+```powershell
+docker info --format '{{.ServerVersion}}'
+harbor --version
 ```
 
----
+From the ForgeBench AI repository root, run:
 
-## 6:30–8:00  Certification Deep Dive: Task 005 (shell-completion-descriptions)
-- **Attempt 1:** Infrastructure failure — Docker daemon not running (nop: no grading produced).
-- **Attempt 2:** Success — oracle=1.0, nop=0.0, mutation_ok=True.
-- `pipeline_run.json` records both attempts transparently.
-- Evidence: `evidence/certification_final/pallets__click-0005-shell-completion-descriptions/`
-  - `validation.json` → all gates green
-  - `harbor/mutation/mutant/.../result.json` → mutation detected
-  - `harbor/selfcheck/oracle/.../result.json` → reward 1.0
-  - `harbor/selfcheck/nop/.../result.json` → reward 0.0
-
----
-
-## 8:00–9:00  Limitations & Honest Disclosure
-- **Benchmark not executed** — no `ANTHROPIC_API_KEY` in generation env; trajectory/ absent (Hardness = "not benchmarked", no penalty per SUBMISSION.md).
-- **Zero model calls for final generation** — explicitly disclosed, not a usage claim.
-- **Model-backed path** — implemented, not exercised; quality not claimed as execution-validated.
-- **k=3 vs k=5** — guide says k=3; Word assignment said k=5; we follow the guide.
-- **Windows cp1252** — validator has cosmetic Unicode warning; `PYTHONUTF8=1` works around it.
-- One pre-existing click test failure (trailing newline/git apply) — environment-specific, unrelated.
-
----
-
-## 9:00–10:00  Submission Package & Q&A
+```powershell
+$env:PYTHONUTF8 = "1"
+uv run --no-active python -m pipeline.cli generate --n 1 --feature prog-placeholder --out ./demo-output --repo <PATH_TO_PINNED_CLICK_CLONE>
 ```
-The Boys_Track1.zip (1.2 MB, SHA-256: ea80555546be1149731e3c4dae9e0da0cd5325987fe53db3b8d210f7ce43e470)
-├── README.md
-├── docs/VARIATION.md
-├── docs/RESULTS.md
-├── pipeline_run.json
-├── pipeline/                 # Full pipeline source
-├── generated_tasks/          # 5 raw Harbor packages
-├── evidence/                 # Certification + frozen checksums
-│   ├── certification_final/  # Per-package oracle/nop/mutation evidence
-│   ├── FINAL_CHECKSUMS.sha256
-│   └── final_freeze.json
-└── kit/                      # Participant kit (harness, docs)
-```
-- Validator: **0 errors, 0 warnings**.
-- All package checksums match `final_freeze.json`.
-- No secrets, no rejected packages, no dev artifacts.
 
----
+Replace `<PATH_TO_PINNED_CLICK_CLONE>` with the local Click checkout at the pinned base commit.
 
-## Appendix: Commands for Judges to Reproduce
-```bash
-# Validate submission
-python kit/harness/validate_submission.py The Boys_Track1.zip
+**Say:**  
+"We are generating one task for the program-name placeholder feature. The pipeline writes it to a separate output directory, then validates it using the Harbor and Docker environment. This is the fixture-based path used in our submitted final generation, so it does not make model API calls."
 
-# Verify checksums
-python scripts/freeze_checksums.py <extracted_submission>
+Show the accepted task result and the corresponding `pipeline_run.json` output. Do not simulate terminal output or claim the run is instantaneous.
 
-# Run offline generation (no API keys)
-python -m pipeline.cli generate --n 5 --skip-base-health
+## 5:00–6:15 — Inspect the Harbor package
 
-# Run unit tests
-python -m unittest discover -s tests -p 'test_*.py' -v
-```
+**Show:** the generated accepted task directory and these files:
+- `instruction.md` — task specification.
+- `task.toml` — Harbor metadata and baseline configuration.
+- `environment/Dockerfile` — task container environment.
+- `solution/patch.diff` and `solve.sh` — reference implementation.
+- `tests/fail_to_pass.json` and `pass_to_pass.json` — feature and regression test manifests.
+- `tests/grade.py` and `test.sh` — verifier grading entry.
+
+Explain briefly how each component contributes to an executable, gradable task.
+
+## 6:15–8:00 — Validation evidence
+
+**Show:** [Final certification summary](../evidence/certification_final/summary.md) and, if useful, `summary.json`.
+
+**Say:**  
+"Our final certification records all five packages passing. Each package received oracle reward 1.0, NOP reward 0.0, and successful mutation detection. The pinned Click baseline suite reported 2,351 passing tests and zero failures. Our pipeline unit-test log records 79 passing tests."
+
+Explain the baselines:
+- Oracle applies the reference solution and should score 1.0.
+- NOP leaves the base implementation unchanged and should score 0.0.
+- Mutation deliberately breaks behavior to check that the feature tests detect the defect.
+
+## 8:00–9:00 — Limitations and honest status
+
+**Show:** [Results and validation status](../RESULTS.md) and `pipeline_run.json`.
+
+State clearly:
+- Final generation used fixture material and zero model calls.
+- Model-backed generation and coding-agent integrations were not exercised for the final five packages.
+- The 15-rollout benchmark was not run; hardness / resolve@k is not benchmarked.
+- Validation was demonstrated on the pinned Click repository; cross-repository generalization is not established.
+
+## 9:00–10:00 — Close and questions
+
+**Show:** GitHub repository and closing title.
+
+**Say:**  
+"ForgeBench AI brings task specification, package generation and mechanical validation into one reproducible workflow. Our current evidence demonstrates five mechanically validated task packages on the pinned Click repository. Thank you."
+
+## Optional slides
+
+Slides are optional and limited to five by the participant submission instructions. Suggested structure:
+1. Problem and ForgeBench AI.
+2. Pipeline architecture.
+3. Five task variations.
+4. Harbor validation and evidence.
+5. Limitations and next steps.
+
+## Recording checklist
+
+- Capture the real terminal execution.
+- Make terminal text and task files readable at 1080p.
+- Hide desktop notifications and personal information.
+- Narrate clearly; no simulated results or fabricated benchmark claims.
+- Preserve the fixture-based / zero-model-call disclosure.
+- Keep the separate uploaded video consistent with the live-demo evidence.

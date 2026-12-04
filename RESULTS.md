@@ -1,93 +1,50 @@
-# Benchmark results (resolve@3)
+# ForgeBench AI — Results and validation status
 
-**Status: PENDING** — `ANTHROPIC_API_KEY` was not available in the generation environment. The 15-rollout benchmark has **not** executed. No benchmark evidence is claimed. `trajectory/` is intentionally absent (Hardness = "not benchmarked", no penalty per `SUBMISSION.md`).
+## Final task certification
 
----
+The final certification run completed on 2 December 2026 with Docker 29.9.3 and Harbor 0.25.0.
 
-## Target configuration (when run)
+| Task | Oracle | NOP | Mutation detected | Result |
+| --- | ---: | ---: | --- | --- |
+| `pallets__click-0001-option-constraints` | 1.0 | 0.0 | Yes | PASS |
+| `pallets__click-0001-prog-placeholder` | 1.0 | 0.0 | Yes | PASS |
+| `pallets__click-0002-command-aliases` | 1.0 | 0.0 | Yes | PASS |
+| `pallets__click-0004-echo-styles` | 1.0 | 0.0 | Yes | PASS |
+| `pallets__click-0005-shell-completion-descriptions` | 1.0 | 0.0 | Yes | PASS |
 
-- Model: `anthropic/claude-haiku-5-5`
-- Agent: `terminus-2`
-- k: 3
-- Total target rollouts: 15 (3 per task × 5 tasks)
+**Certification outcome: 5/5 PASS.** Full per-package evidence is under `evidence/certification_final/`.
 
----
+## Baseline and pipeline tests
 
-## Per-task resolve@3 (to be filled after benchmark)
+- Pinned Click baseline: **2,351 passed, 0 failed** (107 skipped, 31,000 deselected, 1 xfailed).
+- Pipeline unit tests: **79 tests passed**; see `evidence/phase11/unit_tests.log`.
 
-| Task | Rollout 1 | Rollout 2 | Rollout 3 | Resolve@3 |
-|---|---|---|---|---|
-| Prog placeholder | — | — | — | — |
-| Command aliases | — | — | — | — |
-| Option constraints | — | — | — | — |
-| Echo styles | — | — | — | — |
-| Shell completion | — | — | — | — |
+## Generation telemetry and transparency
 
----
+The five submitted packages were materialized with the offline `FixtureDraftProvider` using previously certified fixture material. The final generation run made **zero model calls**; telemetry records zero model tokens and includes wall time and attempt counts for each task. The shell-completion task records an infrastructure-related first attempt because Docker was initially unavailable, followed by a successful retry.
 
-## Distribution (to be filled)
+See the root `pipeline_run.json` for the task-level telemetry and notes.
 
-- 0/3: — task(s)
-- 1/3: — task(s)
-- 2/3: — task(s)
-- 3/3: — task(s)
+## Benchmark status
 
----
+**Not benchmarked.** The planned 15-rollout benchmark using `terminus-2`, `anthropic/claude-haiku-5-5`, and k=3 was not executed. There are no benchmark rollouts or resolve@k scores in this submission. Task hardness is therefore **unmeasured**, and no model-solving performance claim is made.
 
-## Infrastructure failures and reruns
-
-- None recorded (benchmark not run).
-
----
-
-## Token usage and cost (to be filled after benchmark)
-
-- Input tokens: —
-- Output tokens: —
-- Cached tokens: —
-- Cost: —
-
----
-
-## Validation scorecard (offline gates — all PASS)
-
-| Task | Structure lint | Gold applies | Oracle=1.0 | NOP=0.0 | Mutation detected |
-|---|---|---|---|---|---|
-| Prog placeholder | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Command aliases | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Option constraints | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Echo styles | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Shell completion | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-All five packages pass the factory gates (structure, manifest, gold-apply, oracle, nop, mutation). Evidence is under `evidence/phase4b/certification/`.
-
----
-
-## Working vs. incomplete functionality
+## Implementation status
 
 | Component | Status |
-|---|---|
-| Pipeline stages (explore → demand → propose → validate → spec → tests → code → generate) | Implemented, auditable |
-| Offline FixtureDraftProvider (used for final 5 packages) | Working, 0 model calls |
-| Model-backed ModelDraftProvider | Implemented, not exercised for final run |
-| Two coding agents (Haiku + Reference) | Implemented, not exercised for final run |
-| Factory gates (structure, oracle, nop, mutation, base-health, P2P) | Working, evidence preserved |
-| P2P selection (relevance + stability + manifest) | Working, cacheable |
-| Mutation check (real behaviour-breaking mutation) | Working, evidence preserved |
-| Harbor certification (`scripts/certify.py`) | Working |
-| Checksum freeze (`scripts/freeze_checksums.py`) | Working |
-| Benchmark runner (`scripts/bench_all.sh` + `bench_report.py`) | Implemented, pending API key |
-| Submission validator | Working (Unicode warning on Windows cp1252) |
-| Documentation (README, VARIATION.md) | Complete |
+| --- | --- |
+| Offline fixture-based generation used for the final five packages | Executed |
+| Structure, gold-apply, oracle, NOP and mutation gates | Executed; all five passed |
+| Pinned Click baseline health check | Executed; 2,351 passed, 0 failed |
+| Pipeline unit tests | Executed; 79 passed |
+| Model-backed authoring provider | Implemented; not exercised for final five |
+| Two coding-agent integrations | Implemented; not exercised for final five |
+| Frontier-model benchmark / resolve@k | Not run |
 
----
+## Evidence index
 
-## Reproduction
-
-When `ANTHROPIC_API_KEY` is available:
-
-```bash
-export ANTHROPIC_API_KEY=...
-scripts/bench_all.sh
-# Results will be written to RESULTS.md and trajectory/
-```
+- `evidence/certification_final/summary.md` — human-readable final certification table.
+- `evidence/certification_final/summary.json` — machine-readable per-task certification details.
+- `evidence/phase11/unit_tests.log` — pipeline unit-test output.
+- `evidence/final_freeze.json` and `evidence/FINAL_CHECKSUMS.sha256` — frozen task-package checksums.
+- `pipeline_run.json` — generation provider, attempts, wall time and token telemetry.

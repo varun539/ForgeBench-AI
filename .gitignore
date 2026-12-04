@@ -18,3 +18,6 @@ ENV/
 
 .DS_Store
 Thumbs.db
+
+# Local P2P cache
+results/p2p_cache/

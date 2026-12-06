@@ -152,7 +152,7 @@ pipeline/             Generation, selection, validation and packaging code
 fixtures/             Version-controlled offline fixture inputs
 generated_tasks/     Five accepted Harbor task packages
 pipeline_tests/       Pipeline unit tests
-scripts/              Certification, checksum and benchmark utilities
+scripts/              Validation, packaging, certification, checksum and benchmark utilities
 kit/harness/          Organizer-provided package/submission validation tools
 kit/docs/             Harbor interface and validation reference
 docs/                 Architecture, variation and demo documentation

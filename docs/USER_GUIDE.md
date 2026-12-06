@@ -96,6 +96,20 @@ uv run --no-active bash kit/harness/selfcheck.sh generated_tasks/*
 
 This runs the Harbor **oracle** and **nop** agents. It does not run the separate mutation gate or the coding-agent benchmark. The final five packages already have full certification evidence under **evidence/certification_final/**.
 
+## 7. Build the official team ZIP — Windows PowerShell
+
+After pulling the latest **main** branch and running the validation script, create the team archive with:
+
+~~~powershell
+.\scripts\package_submission.ps1
+~~~
+
+The script creates **dist/The Boys_Track1.zip**. It stages only the required project source, five accepted task packages, documentation, telemetry, and evidence; it does not include the Git history, virtual environment, local Click clone, local cache, or generated reproduction output. It validates the staging folder first and then validates the actual ZIP. It removes the ZIP if the archive check fails.
+
+The default team name is **The Boys**. To use a different portal team name, pass it as an argument, for example **.\scripts\package_submission.ps1 -TeamName "Your Team"**. The resulting archive is named with the required **_Track1.zip** suffix.
+
+Do not edit the staged folder or ZIP after validation. Upload the generated ZIP together with the GitHub repository link and the accessible demo video link required by the portal.
+
 ## 7. Pipeline stages that use model APIs
 
 The exploratory authoring workflow (repository exploration, demand mining, candidate proposal, audits, specification drafting, and model-backed generation) may make paid model API calls. Those commands are separate from the offline fixture path. Do not add API keys to source files or commit a populated **.env**; use environment variables or a local ignored **.env** file only when intentionally running those optional stages.

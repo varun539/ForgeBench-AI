@@ -2,8 +2,10 @@ param(
     [string]$TeamName = "The Boys"
 )
 
-if ([string]::IsNullOrWhiteSpace($TeamName) -or $TeamName -match '[\\/<>:"|?*]') {
-if ([string]::IsNullOrWhiteSpace($TeamName) -or $TeamName -match "[\\/<>:\"|?*]") {
+$ErrorActionPreference = "Stop"
+$InvalidFileNameChars = [System.IO.Path]::GetInvalidFileNameChars()
+
+if ([string]::IsNullOrWhiteSpace($TeamName) -or $TeamName.IndexOfAny($InvalidFileNameChars) -ge 0) {
     throw "TeamName must be a non-empty, valid folder/file name."
 }
 

@@ -21,3 +21,12 @@ Thumbs.db
 
 # Local P2P cache
 results/p2p_cache/
+
+# Local source clones, workspaces, and generated validation output
+repositories/
+click/
+runs/
+reproduced_tasks/
+sc/
+results/selfcheck/
+results/bench/

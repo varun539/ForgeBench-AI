@@ -1,3 +1,0 @@
-Checking patch src/click/termui.py...
-Applied patch src/click/termui.py cleanly.
-Gold patch applied

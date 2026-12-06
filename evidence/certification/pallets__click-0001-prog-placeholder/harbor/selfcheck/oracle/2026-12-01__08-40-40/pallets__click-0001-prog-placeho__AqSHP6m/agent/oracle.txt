@@ -1,3 +1,0 @@
-Checking patch src/click/core.py...
-Applied patch src/click/core.py cleanly.
-Gold patch applied

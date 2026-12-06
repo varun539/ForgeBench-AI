@@ -7,6 +7,8 @@
 
 ForgeBench AI is a pipeline that converts a pinned software repository into structured coding tasks in the Harbor task-package format. This repository contains five distinct Click feature tasks, the pipeline source, fixtures, validation tooling, and evidence.
 
+**New here?** Start with the [User Guide](docs/USER_GUIDE.md) for clean setup, Windows PowerShell instructions, generation, and validation. Windows users can run `scripts/validate.ps1` to execute the offline repository checks.
+
 > **Final-generation transparency:** The five submitted packages were materialized through the offline `FixtureDraftProvider`, reusing previously certified fixture material (specification, gold solution and tests). The final generation made **zero model API calls** and used **zero model tokens**. The model-backed authoring path and two coding-agent integrations are implemented but were **not exercised** for these five final packages.
 
 ## What ForgeBench AI produces
@@ -82,21 +84,26 @@ Primary evidence:
 
 ### Requirements
 
+- Git
 - Python 3.12
 - uv
-- Harbor CLI 0.25.x
-- Docker with a running daemon for Harbor validation
-- Network access to build task Dockerfiles from the pinned Click repository
+- Harbor CLI 0.25.x (installed by `uv sync --locked`)
+- Docker Desktop with a running daemon for Harbor validation and task generation
+- Network access to clone the pinned Click source and build task Dockerfiles
 
 ### Clean checkout
 
 ```bash
 git clone https://github.com/varun539/ForgeBench-AI.git
 cd ForgeBench-AI
-uv sync
+uv sync --locked
+mkdir -p repositories
+git clone https://github.com/pallets/click.git repositories/click
+git -C repositories/click checkout --detach cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+git -C repositories/click rev-parse HEAD
 ```
 
-The repository includes a committed `uv.lock` generated with Python 3.12. Use `uv sync --locked` to install the exact resolved dependency set without changing the lockfile.
+The repository includes a committed `uv.lock` generated with Python 3.12. Use `uv sync --locked` to install the exact resolved dependency set without changing the lockfile. The Click checkout is pinned separately to `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`; the final line above should print that exact SHA.
 
 Optional model-backed stages and the benchmark read API keys from environment variables / a local `.env` file. A safe template is provided as `.env.example`:
 
@@ -111,25 +118,29 @@ On Windows PowerShell use `Copy-Item .env.example .env`. Leave optional values e
 Run from the repository root. This writes a new output directory and does not overwrite the checked-in accepted packages:
 
 ```bash
-uv run --no-active python -m pipeline.cli generate --n 5 --out ./reproduced_tasks
+uv run --no-active python -m pipeline.cli generate --n 5 --out ./reproduced_tasks --repo ./repositories/click
 ```
 
 The final submitted packages were created using this offline fixture path. It does not require model API keys, but Harbor / Docker are needed for full package validation.
 
 ## Validation commands
 
-Set UTF-8 output in Windows PowerShell before running the organizer's Python harness:
+On Windows PowerShell, run the repository validation script from the project root:
 
 ```powershell
-$env:PYTHONUTF8 = "1"
-uv run --no-active python kit/harness/check_structure.py generated_tasks/*
-uv run --no-active python kit/harness/validate_submission.py .
+.\scripts\validate.ps1
 ```
 
-Run the pipeline unit tests:
+It syncs the locked dependencies, checks all five task package structures, runs the pipeline unit tests, and invokes the whole-submission validator. It does not repeat Docker-based Harbor certification or run the optional model benchmark; the committed certification evidence is linked above.
+
+On Linux/macOS, run the equivalent checks:
 
 ```bash
+export PYTHONUTF8=1
+uv sync --locked
+uv run --no-active python kit/harness/check_structure.py generated_tasks/*
 uv run --no-active python -m unittest discover -s pipeline_tests -p "test_*.py" -v
+uv run --no-active python kit/harness/validate_submission.py .
 ```
 
 Harbor certification can be rerun with `scripts/certify.py`; see the command and task list in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [RESULTS.md](RESULTS.md).
